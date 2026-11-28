@@ -603,7 +603,8 @@ findings, questions, merge readiness.
 8. **Act** — branch: you pick fixes, then tests (a `proven` finding's fix starts from its test; the test of one you
 do not fix moves into the issue's evidence); unfixed ones can be saved to `docs/issues/`. PR: drafts of inline
 review comments and a summary, posted to GitHub only after you approve them (`COMMENT` by default; a `proven` finding is
-stated with its test and output, and no file the provers wrote stays in the PR's tree); then it offers to remove the
+stated with its test and output, and no file the provers wrote stays in the PR's tree; the summary ends with a line
+saying an AI wrote the review, e.g. `🤖 Review wygenerowane przez Claude (as:review)`); then it offers to remove the
 worktree.
 
 ### `explain` — code explained to a person

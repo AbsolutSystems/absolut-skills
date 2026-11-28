@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.22.1
+
+- `review` (PR mode): the review body posted to GitHub ends with a line saying that an AI wrote it, naming the agent,
+  in the language of the PR description — for example `🤖 Review wygenerowane przez Claude (as:review)`.
+
 ## 1.22.0
 
 Mockups: the user flow of 1.21.0 described the screens in words; now they can be shown, and chosen between.

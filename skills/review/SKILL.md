@@ -207,7 +207,9 @@ on request) per [../issue/references/issue-format.md](../issue/references/issue-
   and its output, a `plausible` finding is phrased as a question.
   Written in the language of the PR description;
 - the review body: goal as understood, verdict with coverage, the remaining questions for the author, merge check
-  result, and the findings whose line is outside the diff.
+  result, and the findings whose line is outside the diff. Its last line says that an AI wrote the review, naming
+  the agent you run as, in the language of the PR description — for example
+  `🤖 Review wygenerowane przez Claude (as:review)`. The line is not optional: it stays whatever comments are chosen.
 
 Show the drafts and ask which comments to post (multi-select, all preselected) and the review event: `COMMENT`
 (default), `REQUEST_CHANGES` (offered only with a `proven` or `confirmed` Must), or `APPROVE` (offered only with verdict `ship`).

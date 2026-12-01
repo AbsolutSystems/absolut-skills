@@ -1,6 +1,6 @@
 ---
 name: doctor
-description: "Quick read-only check of how a repository stands against the as plugin: the working principles block version, AGENTS.md/CLAUDE.md pairs and symlinks, the .guidelines/ index, copied stylesheet versions, spec and feature page lint, stale change proposals, open issues, the last health check, the CLI tools the skills need, and (on Claude Code) the recommended plugins. Deterministic, seconds, no subagents and no writes; every problem names the command that fixes it. Use only when the user explicitly invokes as:doctor."
+description: "Quick read-only check of how a repository stands against the as plugin: the working principles block version, AGENTS.md/CLAUDE.md pairs and symlinks, the .guidelines/ index, copied stylesheet versions, spec and feature page lint, stale change proposals, open issues, the last health check, what QA scenario scripts need, the CLI tools the skills need, and (on Claude Code) the recommended plugins. Deterministic, seconds, no subagents and no writes; every problem names the command that fixes it. Use only when the user explicitly invokes as:doctor."
 disable-model-invocation: true
 ---
 
@@ -19,7 +19,9 @@ the code is `as:docs-check`, the state of the code itself is `as:health`.
    ([scripts/doctor.py](scripts/doctor.py)). It prints JSON checks (`area`, `status` `OK` / `WARN` / `INFO`,
    `detail`, `fix`): working principles block, agent docs pairs, guidelines index and apps without guidelines,
    stylesheet copies, change proposals untouched for 30+ days, issues per priority and misnamed issue files, the last
-   `as:health` run, and the tools `gh`, `uvx`, `npx`. It checks the repository's top level from any subdirectory.
+   `as:health` run, with a `## Scripts` section in `docs/qa/index.md` the copy of `qa-fixture.ts`, `@playwright/test`
+   in the scripts directory's `package.json` and the Playwright browsers on this machine, and the tools `gh`, `uvx`,
+   `npx`. It checks the repository's top level from any subdirectory.
    `ERROR` → report the message and stop. Without `python3`, check the same by hand, reading the files named above.
 2. **Spec lint** — when `docs/spec/` or `docs/features/` exists, run `python3 <spec-docs skill
    directory>/scripts/spec_lint.py` ([../spec-docs/scripts/spec_lint.py](../spec-docs/scripts/spec_lint.py)) and count

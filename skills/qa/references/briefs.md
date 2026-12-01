@@ -1,7 +1,8 @@
 # QA briefs
 
 Subagent briefs for `as:qa`: the executor clicks and collects evidence, the judge decides on the evidence alone, the
-explorer tries to break an area. Fill the placeholders and pass verbatim. Results and report:
+explorer tries to break an area; where the project keeps scenario scripts, the recorder writes one from a run that
+passed and the script check decides whether it may be certified. Fill the placeholders and pass verbatim. Results and report:
 [../../qa-docs/references/qa-format.md](../../qa-docs/references/qa-format.md).
 
 ## Executor (one scenario)
@@ -30,10 +31,74 @@ take a screenshot, describe what you see and stop the scenario there — do not 
 use a URL outside {base URL}; never pay, send e-mails or delete data outside the test data.
 
 Return exactly these sections:
-1. Steps — each step: what you did, what happened, in one line, and its screenshot path.
+1. Steps — each step: what you did, what happened, in one line, and its screenshot path. Name every control you
+   acted on by its role and accessible name from the snapshot (button "Log in", textbox "E-mail") and what you typed —
+   for a login, the variable name, never the value.
 2. Checkpoints — for each checkpoint and viewport: screenshot path, the visible text and state that matter (headings,
    counts, messages, values), console errors since the previous checkpoint, failed requests (method, path, status).
 3. Not executed — steps or checkpoints you could not reach, with the reason and the screenshot path.
+```
+
+## Recorder (one scenario)
+
+```text
+You turn a QA scenario that just passed in the browser into a Playwright script, so the next run can replay it
+without an agent. Write only {script path}. Do not change the application, the configuration, the fixture or docs.
+
+Scenario: {ID — title} · Viewports: {the scenario's viewports}
+Checkpoints: {ID — expected outcome, verbatim, one per line}
+What the tester did: {the executor's Steps: action, control by role and accessible name, what happened}
+Existing script: {path, or "none"} · Changed checkpoints: {IDs whose expected outcome was rewritten, `steps` when the
+journey's role, viewports, start state or steps changed, or "none"}
+Failed replay: {viewport, step and message of the red replay, or "none"}
+Format: {path of qa-format.md} — read its "Scenario scripts" section and follow it exactly.
+Run: {the Run command} {script path}, with AS_QA_URL={base URL} and AS_QA_RUN_DIR={.qa/<run>/recorder}
+Data: {how the data is prepared, from docs/qa/index.md}
+
+One test titled with the scenario ID and tagged with its viewports ({ tag: ['@desktop', …] }); one checkpoint('<ID>', …) call per checkpoint, in order, holding assertions
+that state that checkpoint's expected outcome — the text, state, count or page it names — and nothing weaker.
+Find controls by role, label or visible text, as the tester named them. Never: a fixed wait, test.skip or
+test.fixme, try/catch or a condition around an assertion, a secret, a value copied from the page that the
+checkpoint or the test data does not give.
+
+Repairing an existing script: rewrite the steps and locators the application outgrew. Keep the assertions of every
+checkpoint that is not listed as changed exactly as they are; if one of them can no longer pass, stop and report it —
+that is a finding about the application or the checkpoint, not something to fix in the script.
+
+Prepare the data, then run the script. A failure: read the error, fix the step or the locator, run again — three
+attempts at most. It must pass twice in a row on every viewport of the scenario. Do not write the "// as:qa" header lines.
+
+Return exactly these sections:
+1. Script — path, and new | repaired | unchanged.
+2. Runs — each run: passed or the failing step and message.
+3. Assertions — per checkpoint: what the script asserts, in one line.
+4. Could not — what stopped you, or "none".
+```
+
+## Script check (one script)
+
+```text
+You decide whether a QA script may stand in for a person looking at the application. You did not write it.
+Read-only: do not modify files, do not run anything.
+
+Script: {path} · Previous version: {path of the copy taken before the recorder ran, or "none — new script"}
+Viewports: {the scenario's viewports} · Checkpoints: {ID — expected outcome, verbatim} · Changed checkpoints: {IDs whose expected outcome was rewritten, or "none"}
+Format: {path of qa-format.md}, section "Scenario scripts"
+
+Reject when any of these holds; name the line:
+- a checkpoint has no checkpoint('<ID>', …) call, or its assertions would still pass if the expected outcome were
+  not there (only a URL, only "visible", a count where a value is promised, a value taken from the page itself);
+- an assertion sits where it cannot fail: after a return, inside a condition or a try/catch, behind test.skip or
+  test.fixme, or the script has a fixed wait;
+- against the previous version: the assertions of a checkpoint that is not listed as changed were removed, weakened
+  or replaced;
+- a secret or a real address is written in the script;
+- its viewport tags are not exactly the scenario's viewports.
+Do not reject for style, for a locator you would have written differently, or for steps that changed.
+
+Return exactly these sections:
+1. Verdict — accept | reject.
+2. Reasons — for reject: checkpoint ID, line, what a broken application would still pass. "none" for accept.
 ```
 
 ## Judge (one scenario)

@@ -215,5 +215,5 @@ Moves use `git mv` (history is kept) and rename to the source naming rule; nothi
 `as:feature` writes the page, its `mockups/` and the catalogue (and, for a roadmap stage, that stage's `**Feature:**` link and
 status on the roadmap page); `as:roadmap` adds `**Roadmap:**` to the meta line of a feature it links. `as:tech-lead` sets a phase to `in progress` and links its proposal;
 `as:finish` sets it to `done` or `dropped`, relinks it to the archive, fills `**Realised by:**`, the Now line, the
-feature status and the catalogue row. `as:deliver` writes its run report to `<slug>/delivery.md`. Other skills only
-read.
+feature status and the catalogue row. `as:deliver` writes its run report to `<slug>/delivery.md`; `as:audit` writes
+`<slug>/acceptance.md` and the screenshots in `<slug>/acceptance/`. Other skills only read.

@@ -8,7 +8,7 @@
 - Subagent model: read-only briefs that find and classify (Explore, Investigate, `spec-docs`/`agent-docs` analysis,
   coverage, test quality, `finish` analysis, `estimate` Impact, `feature` legacy mapping) pass a smaller model in the Agent tool's `model` parameter (e.g. `sonnet`, or `haiku` for
   plain searches); `tech-lead` Architecture briefs pass `model: "opus"` whatever the session model, and are not part
-  of the opt-in below; `estimate` Consistency, `review` reviewers, verifiers and provers, the `explain` fact check and the product
+  of the opt-in below; `estimate` Consistency, `review` reviewers, verifiers and provers, the `explain` fact check, the `audit` auditor, the `qa` script check and the product
   check (`spec-docs`, `tech-lead`, `finish`, `qa`, `health`; `subagent_type: "general-purpose"`, told to stay read-only)
   and the `ux` reviewers keep the session model; the `explain` inventory may use `haiku`, its tracing `sonnet`.
 - Stronger model (opt-in): the subagents that keep the session model above are the judgement subagents. Before a
@@ -16,7 +16,7 @@
   them on Fable (better judgement, more tokens) — as one more question in a batch the skill asks at that point, when
   it has one. Yes → pass `model: "fable"` in those Agent calls. Ask once per run: the answer also covers a skill
   followed inside it (`finish` → `review`); a run that starts no judgement subagent asks nothing. `as:deliver` asks
-  at start-up and records the answer with the start-up decisions; yes → the Plan and Final review stage subagents
+  at start-up and records the answer with the start-up decisions; yes → the Audit stage's auditor and the Plan and Final review stage subagents
   get `model: "fable"` (the other stages, and the review inside the Finish stage, stay on the session model). An
   Agent call refused because of the model → repeat it without `model` and say so in one line.
 - Asking the user: use AskUserQuestion (up to 4 questions per call; ask further batches if needed), with concrete options.
@@ -58,6 +58,10 @@
   tool also leaves logs and page snapshots in `.playwright-mcp/` in the project root: gitignore it with `.qa/`.
   Missing → `claude plugin install playwright@claude-plugins-official`, then restart the session. Subagents share the
   session's one browser: run them one after another. The judge reads screenshots with Read (it shows images).
+- Scenario scripts (`as:qa`): the `Run` command of `docs/qa/index.md` runs in Bash with the environment variables
+  the skill names; scripts need no browser tool, only the project's own Playwright (`npx playwright install` once per
+  machine). The recorder is a `general-purpose` subagent that may write its one script and run that command, on a
+  smaller model (`sonnet`); the script check is `general-purpose`, read-only, on the session model.
 - Mockups (`as:feature`, `as:roadmap`): the browser tools above are optional here — with them, open the nearest
   existing screen of the running application to read its look (`browser_snapshot`, `browser_take_screenshot`;
   environments as `mockups.md` allows). They do not open `file://` pages, so the viewer is not checked in the

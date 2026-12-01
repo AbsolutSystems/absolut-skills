@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.23.0
+
+New skill `audit`: the review of a delivered feature started from a summary written by the agent that built it. And
+scenario scripts: `qa` walked every scenario with an agent on every run — thorough, slow, and the same tokens again
+for paths that had not changed.
+
+- `as:audit docs/features/<slug> [base]`: collects the evidence per acceptance criterion the branch delivers (tests
+  by scenario ID, mutation results, the QA checkpoint with its screenshot and script) and gives it, with the feature
+  page and the diff, to an auditor subagent that never sees the delivery report or commit messages. Verdict per
+  criterion: `shown`, `partly`, `not shown`. Every assumption of the delivery is classed `sourced`, `owner` or
+  `conflict` with the written line that settles it — the specification is read as it was at the base, since the
+  branch's own scenarios describe what was built; an `owner` assumption says what it changes for the user and whether
+  reversing it is cheap. Behaviour in the diff that nothing written asked for is listed.
+- Output: `docs/features/<slug>/acceptance.md` (format in `skills/audit/references/card-format.md`, checked by
+  `spec_lint.py` with the feature) with one screenshot per shown criterion in `acceptance/`, and a verdict —
+  `ready`, `owner decides`, `not ready`. No code changes; conflicts and unshown criteria are offered as issues.
+- `deliver` (feature runs): an Audit stage after the final review and QA. Its issues go back into the loop; done
+  now also requires a card without a `not shown` criterion or a `conflict` assumption. The card says `same run` —
+  run `as:audit` on the other host for a second model.
+- Scenario scripts, opt-in per project: a `## Scripts` section in `docs/qa/index.md` (directory and run command).
+  `qa-docs` offers it, copies `skills/qa/assets/qa-fixture.ts` and writes a Playwright configuration from
+  `skills/qa/assets/playwright.config.ts` (one project per viewport of R1; a script runs only on the viewports its
+  tags name). Without the section `qa` works as before.
+- `qa` (new step 5): after a scenario passes in the browser, a recorder subagent writes
+  `<directory>/<scenario ID>.spec.ts` from the executor's steps — one `checkpoint('<ID>', …)` per checkpoint,
+  controls by role and label — and runs it until it passes twice. A separate script check accepts it only when every
+  checkpoint asserts its expected outcome, nothing is skipped or wrapped in a condition, and, for a repair, the
+  assertions of unchanged checkpoints are untouched (compared with a copy taken before the recorder ran). Then
+  `qa_scripts.py certify` writes the header.
+- `skills/qa/scripts/qa_scripts.py` (stdlib): `status` gives each scenario `certified`, `stale` (an expected outcome
+  or a journey's steps were rewritten), `uncertified` (the file was edited after certification, or never was) or
+  `missing`, from fingerprints in the script's header; `results` reads Playwright's JSON report — a replay is `green`
+  only without a failure, a console error or a 5xx response.
+- `qa` (step 3): certified scripts are replayed first; `green` is `PASS` with the script as evidence, everything
+  else is executed in the browser and judged as before. A script is never touched while its scenario fails. A pass
+  only on the retry is reported as flaky. The start question offers the full pass in the browser, which alone judges
+  layout rules and runs the product check, and leaves certified scripts as they are.
+- Executor brief: steps name the control by role and accessible name. Run report: `**Executed:**` and a Scripts
+  section. `deliver`: replays without asking and commits the scripts its QA stage wrote. Codex: the network setting
+  the `Run` command needs in the sandbox.
+- `doctor`: with a `## Scripts` section, checks the project's copy of `qa-fixture.ts` (version), `@playwright/test`
+  in the scripts directory's `package.json` and the Playwright browsers on this machine (`npx playwright install`).
+  `qa` records nothing when a replay finds the browsers missing, and says to install them.
+- Not run: the Audit stage inside a real `deliver` run, the skill on a real feature, and the scripts procedure on a
+  real project. The card example passes `spec_lint.py` on a fixture; the configuration's viewport tags were checked
+  with `@playwright/test` 1.49 (`--list` and the JSON reporter); `qa_scripts.py results` is tested against a
+  hand-made report in the shape of Playwright's JSON reporter.
+
 ## 1.22.1
 
 - `review` (PR mode): the review body posted to GitHub ends with a line saying that an AI wrote it, naming the agent,

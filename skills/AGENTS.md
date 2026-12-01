@@ -2,7 +2,8 @@
 
 Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-agnostic procedure),
 `agents/openai.yaml` (Codex interface and invocation policy), optional `references/` (loaded on demand), `assets/`
-(copied verbatim, never generated) and `scripts/` (stdlib-only Python, tested in `tests/test_scripts.py`).
+(copied verbatim, never generated — except `qa/assets/playwright.config.ts`, a template whose
+`baseURL`, projects and `outputDir` `qa-docs` fills in) and `scripts/` (stdlib-only Python, tested in `tests/test_scripts.py`).
 
 ## Contents
 
@@ -91,6 +92,16 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
   scenarios like `finish` step 1. `deliver` runs `qa` as its QA stage in the main thread (a stage subagent cannot start
   the executor and judge) — `autopilot.md` holds its policy, so a new question in `qa` needs a line there. The browser
   tool names live only in the host mappings.
+- Scenario scripts: `qa` (steps 1, 3 and 5) and `qa-docs` (steps 3–5) follow `qa-format.md#scenario-scripts`;
+  `qa/scripts/qa_scripts.py` parses journeys and criteria the way that format and `feature-format.md` write them, and
+  the `// as:qa` header it writes — change the three together (`tests/test_scripts.py`). `qa/assets/qa-fixture.ts`
+  names its attachments `as-qa:<checkpoint>` and `qa_scripts.py results` reads them; bump the version on its first
+  line when it changes (`doctor.py` compares a project's copy with it and reads the `## Scripts` table of `qa-format.md`). The recorder reads the executor's Steps (controls by role and name) — both briefs are in
+  `qa/references/briefs.md`. `autopilot.md` answers the replay question.
+- `audit` reads the delivery report (`autopilot.md#report`: base, assumptions, stages with mutation results, the QA
+  row), the QA run report and checkpoint IDs of `qa-format.md`, and the feature page; `deliver` runs it as its Audit
+  stage in the main thread and reads the card's verdict words (`audit/references/card-format.md`) for its done
+  criteria — rename them together. `spec_lint.py` checks the card as a feature page.
 - `fix` follows `tech-lead`'s `#bug`, `#feature` and `#performance` paths and `tech-lead` routes known-issue requests to `fix/SKILL.md`;
   `docs-check` follows `agent-docs` and `spec-docs` steps 1–4 by number — renumbering them means updating it.
   `doctor` reads the marker of `init/references/working-principles.md` and the first line of `health.css` and

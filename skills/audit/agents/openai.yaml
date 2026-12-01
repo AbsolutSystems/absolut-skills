@@ -1,0 +1,6 @@
+interface:
+  display_name: "Absolut Skills Audit"
+  short_description: "Acceptance card for a delivered feature: evidence per criterion, assumptions classified, unrequested changes"
+  default_prompt: "Use $as:audit docs/features/<slug> to audit the delivered feature and write its acceptance card."
+policy:
+  allow_implicit_invocation: false

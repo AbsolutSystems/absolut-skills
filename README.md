@@ -70,6 +70,7 @@ Point either host at a local clone instead of `AbsolutSystems/absolut-skills`, e
 | write an app's guidelines (testing, architecture, api…) from the conventions its code follows | `/as:guidelines` |
 | update agent docs / the spec | `/as:agent-docs` / `/as:spec-docs` |
 | see which spec scenarios have no tests | `/as:spec-tests` |
+| check a delivered feature before merging: evidence per criterion, assumptions that need me, unrequested changes | `/as:audit` |
 | check the running web app in a browser (criteria, journeys, screenshots judged) | `/as:qa` |
 | say what QA checks: environments, accounts, UI rules, cross-feature journeys | `/as:qa-docs` |
 | see how an area of the running web app is to use (walked as its users, findings with screenshots) | `/as:ux` |
@@ -256,7 +257,7 @@ and PRs, `claude-security` for security-sensitive changes, `frontend-design` for
 | `docs/spec/**/*.md` | `init`, `spec-docs`, `finish` | Module contracts: requirements and scenarios with IDs |
 | `docs/spec/changes/<slug>.md` | `tech-lead`, `implement` (ticks) | Open change proposal: decision, scenarios, `## Plan` |
 | `docs/spec/changes/archive/` | `finish` | Merged proposals — the decision log |
-| `docs/features/<slug>/` | `feature`; phase status by `tech-lead`, `finish`; `delivery.md` by `deliver` | Feature page (why, acceptance criteria, user flow, roadmap, decisions), `sources/` kept verbatim and optional `mockups/` |
+| `docs/features/<slug>/` | `feature`; phase status by `tech-lead`, `finish`; `delivery.md` by `deliver`; `acceptance.md` and `acceptance/` by `audit` | Feature page (why, acceptance criteria, user flow, roadmap, decisions), `sources/` kept verbatim and optional `mockups/` |
 | `docs/roadmap/<slug>/` | `roadmap`; a stage's feature link by `feature` | Product direction of an application or a large module: agreed capabilities, decisions, stages (one feature each) and `sources/` |
 | `docs/estimates/<slug>/` | `estimate` | Client request analysis and hour estimate: `analysis.md` (internal), `client.md` (to send) |
 | `docs/deliveries/<branch>.md` | `deliver` | Report of an unattended issues run |
@@ -265,6 +266,7 @@ and PRs, `claude-security` for security-sensitive changes, `frontend-design` for
 | `docs/health/` | `health` | Dated HTML reports, JSON snapshots, index with trends |
 | `docs/qa/index.md`, `docs/qa/journeys.md` | `qa-docs` | Environments, test accounts (variable names), roles, app-wide UI rules, journeys |
 | `docs/ux/` | `ux` | Dated UX review reports with the screenshots of findings; other screenshots in gitignored `.qa/` |
+| `<scripts directory>` named in `docs/qa/index.md` (e.g. `e2e/qa/`) | `qa` (scripts); `qa-docs` (configuration, fixture) | One Playwright script per scenario that passed, replayed by later runs and in CI |
 | `docs/qa/runs/` | `qa` (also inside `deliver`) | Browser run reports with the screenshots of failures; other screenshots and the HTML evidence page in gitignored `.qa/` |
 
 ## Commands
@@ -279,6 +281,7 @@ and PRs, `claude-security` for security-sensitive changes, `frontend-design` for
 | `/as:feature` | `<description, files>` \| `docs/features/<slug>` \| `docs/estimates/<slug>` \| `docs/roadmap/<slug> [stage]` \| `<legacy folder>` `[--lang en\|pl]` | A feature spanning several changes, a roadmap stage, or new client material |
 | `/as:implement` | `[slug] [--step <n>]` | Execute an approved plan, in any session |
 | `/as:deliver` | `docs/features/<slug>` \| `docs/issues [request]` `[--max-stages <n>]` | A documented feature or the saved issues, delivered unattended |
+| `/as:audit` | `docs/features/<slug> [base]` | Feature delivered, before you review and merge it |
 | `/as:finish` | `[base] [--no-simplify] [--no-review] [--no-tests] [--no-docs]` | Feature done, before the PR |
 | `/as:review` | `[<PR number or URL> \| <base>] [context]` | Review your branch, or a teammate's PR |
 | `/as:explain` | `[branch [base] \| <PR> \| <path> \| docs/features/<slug> \| "<question>"] [--for dev\|business] [--lang en\|pl]` | Explain code to someone who did not write it |
@@ -316,7 +319,8 @@ A read-only check that takes seconds: no subagents, no analysis of the code. It 
 fixes it: the working principles block (missing, older version → `as:init`, customised, declined), `AGENTS.md`
 without `CLAUDE.md` or with a symlink, `.guidelines/` files missing from the app index or listed but absent,
 outdated copies of `health.css` / `explain.css`, spec and feature page lint errors, change proposals untouched for 30+
-days, open issues per priority, when `as:health` last ran, the CLI tools the skills use (`gh`, `uvx`, `npx`), and on
+days, open issues per priority, when `as:health` last ran, with `as:qa` scenario scripts what they need (the fixture copy, `@playwright/test`, the
+Playwright browsers on this machine), the CLI tools the skills use (`gh`, `uvx`, `npx`), and on
 Claude Code the recommended Anthropic plugins
 ([`references/recommended-plugins.md`](references/recommended-plugins.md)) with the install command.
 
@@ -462,7 +466,8 @@ for the author is answered the same way: a gap it reveals is fixed or saved as a
 recorded; only a human-only decision reaches the report's open items. Every green stage is a local commit; nothing is pushed.
 
 It stops when all phases are done, checks are green, `spec_lint.py` is OK, the new scenarios have tests, the review has
-no Must finding, no p1–p3 issue from the run is open and the last QA run has no failure — or earlier, at a decision only a human may take (acceptance
+no Must finding, no p1–p3 issue from the run is open, the last QA run has no failure and the acceptance card of the closing audit
+(see [`audit`](#audit--the-acceptance-card-by-someone-who-did-not-build-it)) has no unshown criterion or conflicting assumption — or earlier, at a decision only a human may take (acceptance
 criteria, data deletion, a new external service, a breaking public contract), at checks it cannot repair (the stage's
 changes go to a stash), when it stops making progress, or at `--max-stages`. A problem fixed in the run that comes
 back gets one more Fix stage, which first names the assumption the earlier fix rested on and checks it; back a second
@@ -485,6 +490,27 @@ report is `docs/deliveries/<branch>.md`, skipped issues with their questions fir
 /as:deliver docs/issues all p1 and p2
 ```
 
+### `audit` — the acceptance card, by someone who did not build it
+
+After `deliver` (or a feature built by hand) the summary you read was written by the agent that did the work.
+`audit` collects the evidence per acceptance criterion — tests by scenario ID, mutation results, the QA checkpoint
+and its screenshot — and hands it, with the feature page and the diff, to an auditor with fresh context that never
+sees the delivery report or the commit messages. It answers three questions: is each criterion `shown`, `partly` or
+`not shown`; is each assumption the delivery made `sourced` (a written line settles it the same way), a `conflict`
+(a written line says otherwise) or the `owner`'s to decide (with what it changes for the user and whether it is cheap
+to reverse); and what in the diff nothing written asked for. The result is `docs/features/<slug>/acceptance.md` with
+one screenshot per shown criterion and a verdict: `ready`, `owner decides` or `not ready`. It changes no code;
+conflicts and unshown criteria are offered as issues.
+
+A `deliver` feature run ends with an Audit stage (issues from it go back into the loop), marked `same run` on the
+card: independent context, same model. For a second model, run it on the other host in the same worktree — the card
+is replaced.
+
+```text
+/as:audit docs/features/cancel-items
+$as:audit docs/features/cancel-items        # Codex, for a feature built in Claude Code
+```
+
 ### `qa-docs` and `qa` — the app checked in a browser
 
 Tests check modules; nobody looks at the assembled app. `qa-docs` writes `docs/qa/`: where the app runs and how to
@@ -504,6 +530,23 @@ file with a summary, every scenario, its steps and the screenshot of each step a
 `FAILED` banner, linked from the top, with a filter that hides the scenarios without problems.
 `explore <area>` tries to break one area instead (empty and odd input, double submit, back and refresh, narrow
 screens). Web applications only.
+
+An agent walking every scenario on every run is slow and costs tokens for paths that have not changed. With a
+`## Scripts` section in `docs/qa/index.md` (set up by `qa-docs`: a directory, a Playwright configuration and a small
+fixture), `qa` keeps each scenario that passed as a Playwright script — one `checkpoint('<ID>', …)` per checkpoint,
+controls found by role and label. A recorder writes it from what the executor did; a separate script check accepts
+it only if every checkpoint asserts its expected outcome; then it is certified with fingerprints of the file and of
+the expected outcomes as written. Later runs replay certified scripts and send to the browser only what is red
+(a failure, a console error, a 5xx), edited since, or whose criterion or journey was rewritten — there the judge
+decides, as always, and a script is repaired only when the scenario still passes: steps and locators may change,
+the assertions of an unchanged checkpoint may not. The scripts are ordinary end-to-end tests and run in CI with the
+same command. A replay does not see layout rules or what the product check looks for: choose the full pass in the
+browser from time to time.
+
+To turn scripts on, run `/as:qa-docs` and answer yes to its scripts question — the project needs `@playwright/test`
+(it asks before adding it) and test data that a command can reset; run `npx playwright install` once per machine.
+Then run `/as:qa` as before: when certified scripts exist, its start question offers the replay (recommended) or the
+full pass. On Codex the sandbox needs network access for the replay (see `references/codex-tools.md`).
 
 ```text
 /as:qa-docs

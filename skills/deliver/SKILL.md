@@ -90,10 +90,11 @@ Each stage starts from the files, not from memory — re-read them every time (t
    | feature run: a `⏳ planned` phase | **Plan** the first one: proposal, scenarios, `## Plan` | [tech-lead From feature](../tech-lead/SKILL.md#from-feature) |
    | none of the above, and no final review came back clean since the last stage that changed code | **Final review** of the whole branch diff from base | [review](../review/SKILL.md) |
    | none of the above, QA not skipped at start-up, and no QA stage since that clean final review | **QA** — `docs/features/<slug>` (feature run) or `branch <base>` (issues run) | [qa](../qa/SKILL.md) |
+   | none of the above, feature run, and no Audit stage since the last stage that changed code | **Audit** — the acceptance card of the feature | [audit](../audit/SKILL.md) |
    | none | done → [step 4](#4-done) | |
 
-   A stage **changed code** unless it was a final review that came back clean or a QA stage (they add only the log,
-   the QA report and issues).
+   A stage **changed code** unless it was a final review that came back clean, a QA stage or an Audit stage (they add
+   only the log, the QA report and scenario scripts, the acceptance card and issues).
 
    A **run issue** is an open issue that is selected in the report (issues run), or added on this branch
    (`git diff --name-only --diff-filter=A <base> -- docs/issues`) with `p1`–`p3` — not skipped in the report and not
@@ -107,6 +108,9 @@ Each stage starts from the files, not from memory — re-read them every time (t
    runs in the main thread instead — a stage subagent cannot start the executor and judge subagents `qa` needs —
    following [qa](../qa/SKILL.md) with the policy; the app is restarted with its `Start` command first when it does
    not reload changed code by itself. The loop keeps only the result counts, the report path and the issues.
+   The **Audit** stage runs in the main thread too — its auditor must be a subagent that never saw the stage
+   reports — following [audit](../audit/SKILL.md) with the policy; the loop keeps only the verdict line, the card
+   path and the issues.
 4. **Verify** — run the mutation restore of step 2.1 first (a stage that died mid-check leaves its copy), then rerun
    the checks yourself; do not trust the stage report alone. Red → one **repair** stage (brief with
    the failing output, goal: green without weakening a test). Still red → set the stage's changes aside with
@@ -129,7 +133,8 @@ Stop the loop (then [step 5](#5-report)) when:
   An issues run skips the issue instead: stash the stage's changes as in step 2.4, add the issue with the question to
   the report's skipped list (the loop no longer picks it or its proposal), commit the log and go on;
 - the checks stay red after the repair stage (an issues run skips the issue, as above);
-- **no progress** — a stage other than a clean final review or a QA stage changed nothing but its log line;
+- **no progress** — a stage other than a clean final review, a QA stage or an Audit stage changed nothing but its log
+  line;
 - **a fixed problem comes back twice** — a review finding, QA failure or issue already fixed in this run (the stages
   table says so) comes back; review stages get the fixed ones in their brief and report a returning finding instead
   of fixing it again. The first time, do not stop: save it as a run issue and make the next stage a Fix stage
@@ -156,7 +161,9 @@ All must hold; check each with its command, not from the stage reports:
   `survived` as its latest mutation result in the log;
 - the final review found no `proven` or `confirmed` Must finding left unfixed;
 - no `p1`–`p3` issue added on this branch is left open, except skipped ones;
-- when QA was not skipped: the report written by the run's last QA stage (named in its log line) has no `FAIL`.
+- when QA was not skipped: the report written by the run's last QA stage (named in its log line) has no `FAIL`;
+- feature run: the acceptance card written by the run's last Audit stage has no `not shown` criterion and no
+  `conflict` assumption.
 
 A criterion that fails while a row of the stage table still matches → back to the loop, within the limits. One that
 fails with no row left (a scenario without a test whose issue is `p4`, a lint error outside the run) → stop and report
@@ -169,6 +176,6 @@ their archived proposals, **assumptions to review** (start-up decisions plus eve
 run's proposals), issues saved, closed and skipped (with the question for each), set-aside changes (stash names), open
 `**Rollout:**` and `**Verify:**` items, the last QA run report (or why QA was skipped) with its `OUTDATED` and
 `BLOCKED` checkpoints for `as:qa-docs`. Commit it. In the conversation: the same in a few lines, where to start the
-review (assumptions and skipped issues first), and next steps: read `git log <base>..` (the commits), then
+review (a feature run: the acceptance card, its `owner` assumptions first; then assumptions and skipped issues), and next steps: read `git log <base>..` (the commits), then
 `/commit-commands:commit-push-pr` (Claude Code, if installed); after a stop, fix the cause and rerun the same
 `as:deliver` command — it resumes.

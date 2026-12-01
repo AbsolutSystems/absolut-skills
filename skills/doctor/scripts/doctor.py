@@ -26,6 +26,8 @@ CSS_RE = re.compile(r"css v(\d+)")
 # an index entry starts at `.guidelines/`, not inside a longer path such as `backend/.guidelines/`
 GUIDELINE_RE = re.compile(r"(?<![\w./-])\.guidelines/([\w./-]+\.md)")
 MANIFESTS = ("pom.xml", "build.gradle", "build.gradle.kts", "package.json", "pyproject.toml", "go.mod", "Cargo.toml")
+FIXTURE_RE = re.compile(r"as:qa-fixture v(\d+)")
+SCRIPTS_RE = re.compile(r"^## Scripts\s*\n(?:\s*\n)*\|[^\n]*\n\|[-| ]+\|\s*\n\|\s*`?([^`|]+?)`?\s*\|", re.MULTILINE)
 ISSUE_RE = re.compile(r"^p([1-4])-.+\.md$")
 STALE_DAYS = {"proposal": 30, "health": 90}
 TOOLS = {
@@ -138,6 +140,45 @@ def assets(root: Path) -> list[dict]:
     return result
 
 
+def browsers() -> Path:
+    """Where Playwright keeps its browsers on this machine (its default per OS, or PLAYWRIGHT_BROWSERS_PATH)."""
+    if os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "0") != "0":
+        return Path(os.environ["PLAYWRIGHT_BROWSERS_PATH"])
+    if sys.platform == "darwin":
+        return Path.home() / "Library/Caches/ms-playwright"
+    if sys.platform == "win32":
+        return Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local")) / "ms-playwright"
+    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "ms-playwright"
+
+
+def qa_scripts(root: Path) -> list[dict]:
+    """Scenario scripts of as:qa: the fixture copy, the project's Playwright and the browsers on this machine."""
+    index = root / "docs/qa/index.md"
+    m = SCRIPTS_RE.search(index.read_text(encoding="utf-8")) if index.is_file() else None
+    if not m:
+        return []
+    directory = root / m.group(1).strip()
+    result = []
+    copy = directory / "qa-fixture.ts"
+    ours = FIXTURE_RE.search((SKILLS / "qa/assets/qa-fixture.ts").read_text(encoding="utf-8").splitlines()[0])
+    theirs = FIXTURE_RE.search(copy.read_text(encoding="utf-8").partition("\n")[0]) if copy.is_file() else None
+    if not copy.is_file():
+        result.append(check("qa scripts", "WARN", f"{m.group(1).strip()}/qa-fixture.ts missing", "as:qa-docs"))
+    elif theirs is None or int(theirs.group(1)) < int(ours.group(1)):
+        found = f"v{theirs.group(1)}" if theirs else "no version"
+        result.append(check("qa scripts", "WARN", f"qa-fixture.ts: {found}, current is v{ours.group(1)}", "as:qa-docs"))
+    # the nearest package.json up from the scripts directory is the one npx resolves @playwright/test from
+    packages = [d / "package.json" for d in (directory, *directory.parents) if (d / "package.json").is_file()
+                and d.is_relative_to(root)]
+    if not any("@playwright/test" in p.read_text(encoding="utf-8") for p in packages[:1]):
+        result.append(check("qa scripts", "WARN", "@playwright/test is not a dependency of the scripts directory",
+                            "add @playwright/test as a dev dependency"))
+    cache = browsers()
+    if not (cache.is_dir() and any(cache.iterdir())):
+        result.append(check("qa scripts", "WARN", f"no Playwright browsers in {cache}", "npx playwright install"))
+    return result or [check("qa scripts", "OK", f"{m.group(1).strip()}: fixture, @playwright/test, browsers")]
+
+
 def last_commit_days(path: str, today: date) -> int | None:
     """Days since the last commit touching path; None when never committed (or no commits yet)."""
     try:
@@ -199,7 +240,7 @@ def doctor(root: Path, today: date) -> dict:
     files = git("ls-files", "-co", "--exclude-standard").splitlines()
     return {"checks": [
         *principles(root), *agent_files(root, files), *guidelines_index(root, files), *assets(root),
-        *proposals(root, today), *issues(root), *health(root, today), *tools(),
+        *proposals(root, today), *issues(root), *health(root, today), *qa_scripts(root), *tools(),
     ]}
 
 

@@ -9,7 +9,8 @@ argument-hint: "[area | path]"
 
 Keep `docs/qa/` true to the application, so `as:qa` knows where the app runs, who logs in, which rules hold on every
 screen and which paths across features must work. Acceptance criteria stay on the feature pages; this skill never
-copies or edits them. Writes only `docs/qa/index.md` and `docs/qa/journeys.md`, after approval, and — with consent — issues. Converse in the user's
+copies or edits them. Writes only `docs/qa/index.md` and `docs/qa/journeys.md`, after approval, the set-up of the
+scripts directory when the user wants scenario scripts, and — with consent — issues. Converse in the user's
 language. Format: [references/qa-format.md](references/qa-format.md). Host mechanics (subagents, asking questions,
 the browser tool): [Claude Code](../../references/claude-tools.md), [Codex](../../references/codex-tools.md).
 
@@ -47,7 +48,11 @@ the routes found in the code, without logging in or submitting anything. Say in 
   the feature criteria are executed on their own.
 
 Ask in one batch only what the code cannot tell: which accounts and data exist and how to reset them, which flows are
-critical for the business, and whether a staging URL may be used.
+critical for the business, whether a staging URL may be used, and whether `as:qa` should keep
+[scenario scripts](references/qa-format.md#scenario-scripts) — recommended when the front end already has
+`@playwright/test`, or the team accepts it as a development dependency (say that it is one; never install it
+without a yes) and the test data can be reset by a command. Yes → the draft gets a `## Scripts` section: a directory
+next to the project's other end-to-end tests (else `e2e/qa`) and the `Run` command with its own configuration file.
 
 **`docs/qa/` exists** — compare it with the analysis and list suggestions, each with its reason and evidence:
 
@@ -61,6 +66,12 @@ critical for the business, and whether a staging URL may be used.
   correctly"): propose a sharper checkpoint, or a journey for the criterion. A criterion itself is changed only with
   `as:feature` — say so; never edit the feature page.
 - **Removed** — journeys whose path no longer exists: mark them removed per the format, never delete or renumber.
+- **Scripts** — no `## Scripts` section yet → suggest one, as in the draft. With one, run
+  `python3 <qa skill's directory>/scripts/qa_scripts.py status --scripts <Directory>` (the script lives in
+  [../qa/scripts/qa_scripts.py](../qa/scripts/qa_scripts.py)): each `orphan` script → suggest deleting it (its
+  scenario is no longer active); a configuration whose projects are not the viewports of R1, or a
+  `qa-fixture.ts` whose first line names an older version than `../qa/assets/qa-fixture.ts` → suggest the update.
+  Never edit a scenario script here: `as:qa` records and repairs them.
 - **Legacy IDs** — journeys still identified by `J<n>`: propose a slug for each by the format's ID rules (one
   suggestion per journey, so the user can take some). An applied one is migrated per the format: the slug becomes
   the anchor and the ID, the old `J<n>` stays as a second anchor and in a `**Was:**` line, checkpoints become
@@ -70,7 +81,8 @@ critical for the business, and whether a staging URL may be used.
 ### 4. Coverage
 
 From the run reports: a table of every active criterion (`<slug>/AC<n>`) and journey with its last result (`PASS`,
-`FAIL`, `OUTDATED`, `BLOCKED`, or `never run`), the report it comes from and its date. Criteria and journeys never run,
+`FAIL`, `OUTDATED`, `BLOCKED`, or `never run`), the report it comes from and its date, and — with scripts — the state
+of its script (`certified`, `stale`, `uncertified`, `missing`). Criteria and journeys never run,
 or whose last run is older than the latest change to the code they cross, are listed first.
 
 ### 5. Approval and write
@@ -78,7 +90,11 @@ or whose last run is older than the latest change to the code they cross, are li
 Show the draft (new) or the suggestions grouped as in step 3 (existing), and ask which to apply (multi-select, all
 preselected). Write only those. A new journey takes a slug by the format's ID rules (a natural slug that breaks them → pick
 another); a new rule the next free `R<n>`; existing IDs never change.
-Update `**Updated:**` in `index.md`. Problems in the app found on the way (a route that crashes, a role check missing)
+Update `**Updated:**` in `index.md`. An accepted `## Scripts` section is set up in the same step: copy
+`../qa/assets/qa-fixture.ts` to `<Directory>/qa-fixture.ts` with a shell copy (never retyped, never edited), copy
+`../qa/assets/playwright.config.ts` next to it and set only its `baseURL` default (the `local` URL), its projects
+(the viewports of R1, in that order, each with `grep` for its own `@<viewport>` tag) and `outputDir` (the path from the directory to `.qa/playwright`); an accepted
+orphan is deleted with `git rm`. Problems in the app found on the way (a route that crashes, a role check missing)
 → offer to save them as issues per [../issue/references/issue-format.md](../issue/references/issue-format.md),
 `**Source:**` `as:qa-docs`.
 

@@ -123,7 +123,10 @@ A failed merge check goes to the report. The Final review stage reviews the whol
 `clean` only when it fixed nothing.
 
 **qa** (QA stage, run by the loop in the main thread): no target question — the loop names it, always with
-`--env local`; the start question is skipped; an app that does not answer is started with the `local` row's `Start`
+`--env local`; the start question is skipped, and certified scripts are replayed (the run's own scenarios have none
+yet, or changed ones, so they go through the browser anyway); scripts are recorded, repaired, checked and certified
+without asking, a script that is not certified is removed or restored as `qa` step 5 says, and the scripts the stage
+wrote are its changes — the loop commits them with the report. A flaky script → a `bug` issue, `p3`, without asking; an app that does not answer is started with the `local` row's `Start`
 command without asking (still no answer → QA `BLOCKED`, recorded, the run goes on); missing account variables →
 those scenarios `BLOCKED`; `.qa/` is added to `.gitignore` without asking. A `FAIL` or a finding → issue without asking:
 `p2` when it breaks a feature criterion or a main flow, `p1` for data loss or security, else `p3`; one per cause. A
@@ -131,6 +134,17 @@ those scenarios `BLOCKED`; `.qa/` is added to `.gitignore` without asking. A `FA
 `BLOCKED` → report only (for `as:qa-docs`), never fixed by editing `docs/qa/`. The product check runs on the session
 model without its stronger-model question; a product note → issue without asking, as a `FAIL` (`bug`, priority as
 suggested; a written rule to reconsider → `spec-gap` and an open item), so the next Fix stage takes it. The stage's log line names its report.
+
+**audit** (Audit stage, run by the loop in the main thread, feature runs only): no target question — the feature and
+the base come from the report. The auditor is a subagent with the brief alone (no subagents → a separate pass, card
+`same agent`); the card's `**Auditor:**` reads `same run` — the stage has an independent context but the model that
+built the feature, and the run report says that `as:audit` on another host is the stronger check. The card and its
+screenshots are written without asking. Issues without asking: a `conflict` assumption → `bug`, `p2` (`p1` for data
+loss or security), with the written line it breaks; a `not shown` criterion → `bug`, `p2`, or `add-tests`, `p3`, when
+only the test is missing — the next Fix stage takes them, and a fix that would change a criterion, a non-goal or a
+decision is blocked, as human-only. `partly` criteria, `owner` assumptions and unrequested changes are not fixed and
+not saved: they are what the person reads first. An unrequested change that crosses a non-goal counts as a
+`conflict`. The stage's log line names the card and its verdict.
 
 **Issues** (any stage): saved per [../../issue/references/issue-format.md](../../issue/references/issue-format.md)
 without asking, with `**Source:**` `as:deliver`, duplicates merged into the existing file. Out-of-plan problems in
@@ -192,6 +206,7 @@ checks this for the feature report).
 | Final review without Must | ✅ |
 | No p1–p3 issue from this run | ✅ |
 | Last QA run without FAIL | ✅ [run](../../qa/runs/2026-10-28-feature-partial-cancel.md), 2 OUTDATED for `as:qa-docs` |
+| Audit without `not shown` or `conflict` | ✅ [card](acceptance.md): 🟡 owner decides, 1 assumption for you — auditor `same run` |
 
 ## Assumptions to review
 
@@ -215,6 +230,8 @@ A Fix stage run under the premise rule notes `premise: <assumption> — <observa
 the loop reads it to tell a first return from a second.
 
 The QA row reads `skipped — <reason>` when start-up skipped QA, and is left out when the project has no `docs/qa/`.
+The Audit row exists only in a feature run; `## Assumptions to review` then lists the card's `conflict` and `owner`
+assumptions first, with their class.
 
 An issues run has the same sections with `**Run:** issues (<request>)` instead of `**Feature:**`, the criterion
 "All selected issues closed or skipped, no open proposal" instead of the phases one, and two more sections after the

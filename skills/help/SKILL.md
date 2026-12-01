@@ -43,6 +43,7 @@ Show this table as it is, in the user's language:
 | write an app's guidelines (testing, architecture, api…) from the conventions its code follows | `as:guidelines` |
 | update agent docs / the spec | `as:agent-docs` / `as:spec-docs` |
 | see which spec scenarios have no tests | `as:spec-tests` |
+| check a delivered feature before merging: evidence per criterion, assumptions that need me, unrequested changes | `as:audit` |
 | check the running web app in a browser (criteria, journeys, screenshots judged) | `as:qa` (after `as:qa-docs`) |
 | say what QA checks: environments, accounts, UI rules, cross-feature journeys | `as:qa-docs` |
 | see how an area of the running web app is to use (walked as its users, findings with screenshots) | `as:ux` |
@@ -69,9 +70,11 @@ Show these as short chains, then point to the sections below for details:
   phase done); new material → `as:feature docs/features/<slug>`. To brief a new session: "read
   `docs/features/<slug>/index.md`".
 - **Unattended feature**: `as:feature …` → `as:deliver docs/features/<slug>` (questions at the start, then the
-  Feature flow per phase without asking, then a browser check with `as:qa` when `docs/qa/` exists, local commits,
-  report in `docs/features/<slug>/delivery.md`) → review the
-  assumptions and commits → `/commit-commands:commit-push-pr`.
+  Feature flow per phase without asking, then a browser check with `as:qa` when `docs/qa/` exists and an Audit
+  stage, local commits, report in `docs/features/<slug>/delivery.md`) → read the acceptance card
+  `docs/features/<slug>/acceptance.md` first (verdict, `owner` assumptions, unrequested changes) → optionally
+  `as:audit docs/features/<slug>` on the other host for a second model → review the commits →
+  `/commit-commands:commit-push-pr`.
 - **Bug**: `as:tech-lead <symptom>` (root cause, failing test, fix after approval; or saved to `docs/issues/` if you
   defer it) → `as:finish` → commit.
 - **Performance**: `as:tech-lead <what is slow>` (claim, baseline of 5+ runs, the limiter from a profile, plan after
@@ -88,7 +91,10 @@ Show these as short chains, then point to the sections below for details:
   `docs/qa/`) → with the app running, `as:qa branch` before the PR, `as:qa docs/features/<slug>`, `as:qa journeys` or
   named journeys (`as:qa checkout-guest`) (screenshots judged by a separate agent, then a product check of what no criterion names; report in `docs/qa/runs/`, failures and product notes saved as issues) → the Known issues
   flow; `as:qa explore <area>` tries to break one area. Needs the `playwright` plugin (Claude Code) or the Playwright
-  MCP server (Codex).
+  MCP server (Codex). Scenario scripts: say yes to the scripts question of `as:qa-docs` (needs `@playwright/test`
+  in the project) and `as:qa` keeps every scenario that passed as a Playwright script, replays it on later runs and
+  sends only what fails back to the browser; pick the full pass in the browser at its start question from time to
+  time.
 - **UX review**: with the app running, `as:ux <area>` (walks the area in a browser as 2–4 personas with a goal each,
   a separate reviewer turns the walks into findings on flow and behaviour — not visual design; report in `docs/ux/`)
   → findings saved as `ux` issues → the Known issues flow; larger themes → `as:roadmap`. Same browser setup as QA.
@@ -158,6 +164,10 @@ start in a new session.
   one analysis per touched module → merge of the change proposal and spec check (intended change vs regression, after a product check of the new behaviour) → writes missing contract tests tagged with scenario
   IDs → refreshes `AGENTS.md`. Checks rerun after every code change; nothing is committed. Suggests `/claude-security`
   when the diff touches auth, input handling or data access.
+- `/as:audit docs/features/<slug>` — before merging a delivered feature (after `as:deliver`, or built by hand): an
+  auditor who did not build it checks the evidence per acceptance criterion, classes the assumptions made on the
+  way, lists changes nobody asked for, and writes the acceptance card `docs/features/<slug>/acceptance.md`. Best on
+  another model than the one that built the feature.
 - `/as:finish <base>` to compare against another ref; `--no-simplify`, `--no-review`, `--no-tests`, `--no-docs` skip steps.
 
 ### commit — git workflow
@@ -177,7 +187,7 @@ start in a new session.
 - Periodically, or after larger refactors: `/as:docs-check` audits `AGENTS.md` and the spec against the code without
   writing; `/as:agent-docs` and `/as:spec-docs` apply the fixes (they ask before writing).
 - After updating the plugin, or when unsure: `/as:doctor` — seconds, no writes: working principles version, agent docs
-  pairs, guidelines index, stylesheet versions, spec lint, stale proposals, issues, tools and recommended plugins, each
+  pairs, guidelines index, stylesheet versions, spec lint, stale proposals, issues, what QA scenario scripts need, tools and recommended plugins, each
   with the command that fixes it.
 - `/as:guidelines <app> [topic]` — measures how the app's code does one thing (tests, endpoints, migrations, state),
   asks which variant is the target, and writes `.guidelines/<topic>-guideline.md` with rules and reference files.

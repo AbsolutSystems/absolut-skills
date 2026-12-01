@@ -16,6 +16,7 @@ from doctor import doctor  # noqa: E402
 from estimate_totals import check, totals  # noqa: E402
 from git_signals import signals  # noqa: E402
 from qa_report import counts, data_uri, render, status, validate  # noqa: E402
+import qa_scripts  # noqa: E402
 from spec_lint import lint, lint_features  # noqa: E402
 from xlsx_text import markdown, sheets  # noqa: E402
 
@@ -313,6 +314,37 @@ def test_doctor_reports_outdated_and_broken_setup(tmp_path, monkeypatch):
     assert ("health", "WARN", "last run 142 days ago") in found
 
 
+def test_doctor_checks_what_scenario_scripts_need(tmp_path, monkeypatch):
+    (tmp_path / "docs/qa").mkdir(parents=True)
+    (tmp_path / "docs/qa/index.md").write_text("# QA\n\n## Scripts\n\n| Directory | Run |\n|-----------|-----|\n"
+                                              "| `e2e/qa` | `npx playwright test -c e2e/qa/playwright.config.ts` |\n")
+    (tmp_path / "e2e/qa").mkdir(parents=True)
+    (tmp_path / "package.json").write_text('{"devDependencies": {"vite": "5"}}')
+    cache = tmp_path / "browsers"
+    cache.mkdir()
+    monkeypatch.setenv("PLAYWRIGHT_BROWSERS_PATH", str(cache))
+    git(tmp_path, "init", "-q", "-b", "main")
+    monkeypatch.chdir(tmp_path)
+
+    def qa():
+        return {(c["status"], c["detail"], c["fix"]) for c in doctor(tmp_path, date(2026, 6, 1))["checks"]
+                if c["area"] == "qa scripts"}
+
+    assert qa() == {
+        ("WARN", "e2e/qa/qa-fixture.ts missing", "as:qa-docs"),
+        ("WARN", "@playwright/test is not a dependency of the scripts directory", "add @playwright/test as a dev dependency"),
+        ("WARN", f"no Playwright browsers in {cache}", "npx playwright install"),
+    }
+    (tmp_path / "e2e/qa/qa-fixture.ts").write_text("// as:qa-fixture v0 — old\n")
+    (tmp_path / "package.json").write_text('{"devDependencies": {"@playwright/test": "1.49"}}')
+    (cache / "chromium-1148").mkdir()
+    assert qa() == {("WARN", "qa-fixture.ts: v0, current is v1", "as:qa-docs")}
+    (tmp_path / "e2e/qa/qa-fixture.ts").write_text((ROOT / "skills/qa/assets/qa-fixture.ts").read_text())
+    assert qa() == {("OK", "e2e/qa: fixture, @playwright/test, browsers", "")}
+    (tmp_path / "docs/qa/index.md").write_text("# QA\n")  # no scripts: nothing to check
+    assert qa() == set()
+
+
 def test_doctor_edge_cases_from_review(tmp_path, monkeypatch):
     (tmp_path / "AGENTS.md").write_text("<!-- as:working-principles v9 -->\n<!-- /as:working-principles -->\n"
                                         "Backend rules: `backend/.guidelines/testing-guideline.md`.\n")
@@ -402,3 +434,121 @@ def test_qa_report_embeds_only_images_inside_the_run_directory(tmp_path):
     assert data_uri(run_dir, "../secret.png") is None
     assert data_uri(run_dir, "notes.txt") is None
     assert data_uri(run_dir, "gone.png") is None
+
+
+QA_JOURNEYS = """<!-- as:qa-docs lang=en -->
+# Journeys
+
+### <a id="first-order"></a>First order
+
+**Role:** customer
+
+1. Open the shop and log in.
+
+**Checkpoints:**
+
+- **first-order-1** (after step 1) — the header shows the customer's name.
+- **first-order-2** (after step 2) — the cart badge shows 1 and the cart lists the product
+  with its price.
+
+### <a id="wishlist-share"></a>~~Share a wishlist~~
+
+**Status:** 🗑️ removed
+
+- **wishlist-share-1** (after step 1) — a link is shown.
+"""
+
+QA_FEATURE = """<!-- as:feature lang=en -->
+# Cart
+
+### <a id="AC1"></a>AC1 — Add a product
+
+> As a customer I can add a product to the cart.
+
+**Realised by:** planned — phase 1
+
+### <a id="AC2"></a>~~AC2 — Gift wrap~~
+
+> Removed.
+"""
+
+QA_SCRIPT = "import { test, expect } from './qa-fixture';\n\ntest('first-order', async ({ page, checkpoint }) => {});\n"
+
+
+def qa_docs(tmp_path: Path) -> dict:
+    write(tmp_path / "docs/qa/journeys.md", QA_JOURNEYS)
+    write(tmp_path / "docs/features/cart/index.md", QA_FEATURE)
+    return qa_scripts.scenarios(tmp_path / "docs/qa", tmp_path / "docs/features")
+
+
+def test_qa_scripts_finds_active_scenarios_with_wrapped_checkpoints(tmp_path):
+    known = qa_docs(tmp_path)
+    assert list(known) == ["first-order", "cart/AC1"]  # the removed journey and criterion are left out
+    assert list(known["first-order"]) == ["first-order-1", "first-order-2", "steps"]
+    assert known["first-order"]["first-order-2"] == qa_scripts.fingerprint(
+        "the cart badge shows 1 and the cart lists the product with its price."
+    )
+    assert list(known["cart/AC1"]) == ["cart/AC1"]
+
+
+def test_qa_scripts_state_follows_the_script_and_the_written_outcome(tmp_path):
+    known = qa_docs(tmp_path)
+    scripts = tmp_path / "e2e/qa"
+    assert {s["id"]: s["state"] for s in qa_scripts.status(scripts, known)["scenarios"]} == {
+        "first-order": "missing", "cart/AC1": "missing"}
+
+    script = scripts / "first-order.spec.ts"
+    write(script, QA_SCRIPT)
+    # a script without a header (hand-written, or not yet certified) is found by its file name, never `missing`
+    assert qa_scripts.status(scripts, known)["scenarios"][0] == {
+        "id": "first-order", "state": "uncertified", "script": script.as_posix(), "changed": []}
+    certified = qa_scripts.certify(QA_SCRIPT, "first-order", known["first-order"], "2026-10-29", "a1b2c3d", "docs/qa/runs/r.md")
+    write(script, certified)
+    assert qa_scripts.status(scripts, known)["scenarios"][0] == {
+        "id": "first-order", "state": "certified", "script": script.as_posix(), "changed": []}
+    assert qa_scripts.certify(certified, "first-order", known["first-order"], "2026-10-29", "a1b2c3d", "docs/qa/runs/r.md") == certified
+
+    # an edit of the script after certification, even of one assertion, takes the certificate away
+    assert qa_scripts.state(certified.replace("=> {}", "=> { expect(1).toBe(1); }"), known["first-order"]) == ("uncertified", [])
+    # a rewritten expected outcome makes the script stale and names the checkpoint
+    write(tmp_path / "docs/qa/journeys.md", QA_JOURNEYS.replace("shows 1", "shows 2"))
+    rewritten = qa_scripts.scenarios(tmp_path / "docs/qa", tmp_path / "docs/features")
+    assert qa_scripts.state(certified, rewritten["first-order"]) == ("stale", ["first-order-2"])
+    # so does a changed step or start state, while the criteria a journey crosses do not count
+    write(tmp_path / "docs/qa/journeys.md", QA_JOURNEYS.replace("Open the shop", "Open the wholesale shop"))
+    resteps = qa_scripts.scenarios(tmp_path / "docs/qa", tmp_path / "docs/features")
+    assert qa_scripts.state(certified, resteps["first-order"]) == ("stale", ["steps"])
+    write(tmp_path / "docs/qa/journeys.md", QA_JOURNEYS.replace("**Role:** customer", "**Role:** customer · **Crosses:** [Cart AC1](../features/cart/index.md#AC1)"))
+    crossing = qa_scripts.scenarios(tmp_path / "docs/qa", tmp_path / "docs/features")
+    assert qa_scripts.state(certified, crossing["first-order"]) == ("certified", [])
+    # a script whose scenario is no longer active is an orphan
+    write(scripts / "wishlist-share.spec.ts", "// as:qa scenario wishlist-share\n")
+    assert qa_scripts.status(scripts, known)["orphans"] == [(scripts / "wishlist-share.spec.ts").as_posix()]
+
+
+def test_qa_scripts_results_are_green_only_without_failures_and_noise():
+    import base64, json
+
+    def attachment(cid, noise):
+        body = base64.b64encode(json.dumps({"screenshot": f".qa/r/{cid}.png", "noise": noise}).encode()).decode()
+        return {"name": f"as-qa:{cid}", "contentType": "application/json", "body": body}
+
+    def spec(title, project, status, noise=(), step_error=None):
+        steps = [{"title": f"{title}-1"}, {"title": f"{title}-2", **({"error": {"message": step_error}} if step_error else {})}]
+        result = {"status": status, "steps": steps, "attachments": [attachment(f"{title}-1", list(noise))]}
+        if step_error:
+            result["error"] = {"message": f"\x1b[31m{step_error}\x1b[39m"}
+        return {"title": title, "tests": [{"projectName": project, "results": [result]}]}
+
+    report = {"suites": [{"specs": [spec("first-order", "desktop", "passed")], "suites": [{"specs": [
+        spec("first-order", "mobile", "failed", step_error="badge shows 0"),
+        spec("refund-partial", "desktop", "passed", noise=["request: POST /api/refund 500"]),
+        spec("wishlist-save", "desktop", "passed"),
+    ]}]}]}
+    found = {r["id"]: r for r in qa_scripts.results(report)}
+    assert found["first-order"]["state"] == "red"
+    assert found["first-order"]["failed"] == [{"viewport": "mobile", "step": "first-order-2", "message": "badge shows 0"}]
+    assert found["refund-partial"]["state"] == "red" and found["refund-partial"]["failed"] == []  # passed, but a 5xx
+    assert found["wishlist-save"]["state"] == "green"
+    assert found["wishlist-save"]["checkpoints"] == [
+        {"id": "wishlist-save-1", "viewport": "desktop", "screenshot": ".qa/r/wishlist-save-1.png", "noise": []}]

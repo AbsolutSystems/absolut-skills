@@ -23,10 +23,14 @@
 - Review (`as:review`, also inside `as:finish` and `as:deliver`): reviewers and verifiers as subagents if available;
   otherwise the lenses run one after another, and verification is a separate pass that re-reads the code. Provers
   (step 6) run one after another as subagents, or in the main thread without subagents.
+- Audit (`as:audit`): the auditor as a subagent if available, otherwise a separate pass (card `same agent`). Codex
+  is the usual second model for a feature built in Claude Code: run `$as:audit docs/features/<slug>` in the same
+  worktree.
 - Plan mode (`as:tech-lead` handoff) is a Claude Code feature: on Codex, present the plan, wait for
   approval, then implement step by step.
 - Unattended run (`as:deliver`): start Codex with an approval policy that never asks, e.g.
-  `codex --ask-for-approval never --sandbox workspace-write` (tests that need the network fail in that sandbox; use
+  `codex --ask-for-approval never --sandbox workspace-write` (tests that need the network fail in that sandbox — add
+  `-c sandbox_workspace_write.network_access=true` when they do, and always for a project with scenario scripts; use
   `--sandbox danger-full-access` only in a worktree or container you can throw away). Without subagents the stages run
   in the main thread, one after another.
 - Browser (`as:qa`, `as:qa-docs`, `as:ux`): the Playwright MCP server, added once with
@@ -34,6 +38,9 @@
   named as in [Claude Code](claude-tools.md) without the `mcp__plugin_playwright_playwright__` prefix. The judge views
   screenshots with the host's image viewer. Without subagents, `as:qa` executes every scenario in the main thread
   and judges afterwards in a separate pass (the report marks the judge `same agent`).
+- Scenario scripts (`as:qa`): the `Run` command of `docs/qa/index.md` needs network access in the sandbox
+  (`-c sandbox_workspace_write.network_access=true`) to reach the local app and the project's Playwright browsers installed. Recorder and script check as subagents if available;
+  otherwise two separate passes, and the report says `script check: same agent`.
 - Mockups (`as:feature`, `as:roadmap`): the browser tools are optional, as in [Claude Code](claude-tools.md);
   without them, read the styles from the source and give the user the path of `mockups/index.html` to open.
 - Worktrees (`as:worktree-create`, `as:worktree-close`): after create, suggest starting Codex in `<path>`; before

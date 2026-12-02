@@ -53,10 +53,14 @@ Stop at the first failure, with what to do:
   ([scenario scripts](../qa-docs/references/qa-format.md#scenario-scripts)) → run
   `python3 <this skill's directory>/scripts/qa_scripts.py status --scripts <Directory>` and keep the state of every
   scenario. No section → every scenario is executed in the browser, as before. A section but no `python3`, or the
-  `Run` command's tool does not start (`npx playwright --version`) → the same, and say so in one line. A replay
-  that fails because Playwright's browsers are not installed ("Executable doesn't exist") → the same, nothing is
-  recorded in this run, and say to run `npx playwright install` once on this machine — never run it yourself. Explore runs
-  never use scripts.
+  `Run` command's tool does not start (`npx playwright --version`) → the same, and say so in one line. Then check
+  now, not at the first replay or recording, that Playwright's browser starts: in the scripts directory run
+  `node -e "require('@playwright/test').chromium.launch().then(b => b.close())"` (the browser the configuration's
+  projects use, when it is not Chromium). It fails ("Executable doesn't exist") → stop and ask before anything is
+  executed: install the browsers first (recommended — the user runs `npx playwright install`, or says you may; then
+  check again), or go on without scripts — every scenario is executed in the browser, nothing is replayed or
+  recorded, and the report's Scripts section says why. Never install without that yes, and never find this out after
+  the scenarios ran. Explore runs never use scripts.
 - **Working directory** — `.qa/` (and the browser tool's own output directory, if the host mapping names one) not in
   `.gitignore` → ask once to add them (no → delete them after the run, once the report has its screenshots; say
   that the evidence page goes with them unless the user moves it out first).

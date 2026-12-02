@@ -544,7 +544,9 @@ same command. A replay does not see layout rules or what the product check looks
 browser from time to time.
 
 To turn scripts on, run `/as:qa-docs` and answer yes to its scripts question — the project needs `@playwright/test`
-(it asks before adding it) and test data that a command can reset; run `npx playwright install` once per machine.
+(it asks before adding it) and test data that a command can reset; run `npx playwright install` once per machine
+(`as:qa` checks that the browser starts before it executes anything, and asks whether to install or go on without
+scripts).
 Then run `/as:qa` as before: when certified scripts exist, its start question offers the replay (recommended) or the
 full pass. On Codex the sandbox needs network access for the replay (see `references/codex-tools.md`).
 

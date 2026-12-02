@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.23.1
+
+A night `qa` run executed every scenario and only then found that Playwright's browsers were not installed: no
+script was recorded, and the user learned it in the morning.
+
+- `qa` (step 1, Scripts): with a `## Scripts` section, the preflight starts Playwright's browser once before anything
+  is executed. It does not start → `qa` stops and asks: install the browsers first (the user runs
+  `npx playwright install`, or allows `qa` to), or go on without scripts — everything in the browser, nothing
+  replayed or recorded, the reason in the report's Scripts section.
+- `deliver`: the same check at start-up, the answer is a start-up decision; the policy never installs unattended.
+- Not run: the check on a real project without the browsers.
+
 ## 1.23.0
 
 New skill `audit`: the review of a delivered feature started from a summary written by the agent that built it. And

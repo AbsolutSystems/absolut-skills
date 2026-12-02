@@ -57,7 +57,8 @@ The user is still here: settle everything now, then never ask again.
   Plan and Final review stages use it; the answer is a start-up decision (a resume reads it from the report).
 - **QA** — when `docs/qa/index.md` exists ([qa](../qa/SKILL.md) step 1): the host has a browser tool, the app
   answers on the `local` environment of `index.md` or its `Start` command brings it up, and the accounts' environment
-  variables are set. The QA stage always uses `--env local`; no `local` row → QA is skipped. Anything missing → say that QA will be skipped and why; the report marks the QA criterion
+  variables are set. With a `## Scripts` section, run the browser check of `qa` step 1 (Scripts) now: it fails → ask
+  as that step says, and the answer is a start-up decision. The QA stage always uses `--env local`; no `local` row → QA is skipped. Anything else missing → say that QA will be skipped and why; the report marks the QA criterion
   skipped, not failed. A non-local URL is never used unattended. No `docs/qa/` → no QA stage; suggest `as:qa-docs`
   for next time in one line.
 - **Resume** — the report already exists (feature: `docs/features/<slug>/delivery.md`; issues:

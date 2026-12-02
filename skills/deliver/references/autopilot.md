@@ -126,7 +126,9 @@ A failed merge check goes to the report. The Final review stage reviews the whol
 `--env local`; the start question is skipped, and certified scripts are replayed (the run's own scenarios have none
 yet, or changed ones, so they go through the browser anyway); scripts are recorded, repaired, checked and certified
 without asking, a script that is not certified is removed or restored as `qa` step 5 says, and the scripts the stage
-wrote are its changes — the loop commits them with the report. A flaky script → a `bug` issue, `p3`, without asking; an app that does not answer is started with the `local` row's `Start`
+wrote are its changes — the loop commits them with the report. Playwright's browser does not start → the start-up
+decision applies; without one (it started at start-up), the stage goes on without scripts, nothing is installed, and
+the reason goes to the report's open items. A flaky script → a `bug` issue, `p3`, without asking; an app that does not answer is started with the `local` row's `Start`
 command without asking (still no answer → QA `BLOCKED`, recorded, the run goes on); missing account variables →
 those scenarios `BLOCKED`; `.qa/` is added to `.gitignore` without asking. A `FAIL` or a finding → issue without asking:
 `p2` when it breaks a feature criterion or a main flow, `p1` for data loss or security, else `p3`; one per cause. A

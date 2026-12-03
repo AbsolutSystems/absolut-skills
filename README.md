@@ -223,7 +223,7 @@ finding is gone.
 /as:qa branch                       # app running: click through what the branch touches, report in docs/qa/runs/
 /as:qa docs/features/cart           # a feature's acceptance criteria; /as:qa journeys for the cross-feature paths
 /as:qa explore checkout             # try to break one area
-/as:qa-docs                         # later: drift, outdated journeys, last result of every criterion and journey
+/as:qa-docs                         # later: drift, outdated journeys, issues about docs/qa/, last result of every criterion and journey
 ```
 
 An executor subagent clicks each scenario and keeps screenshots, console errors and failed requests; a separate judge
@@ -261,7 +261,7 @@ and PRs, `claude-security` for security-sensitive changes, `frontend-design` for
 | `docs/roadmap/<slug>/` | `roadmap`; a stage's feature link by `feature` | Product direction of an application or a large module: agreed capabilities, decisions, stages (one feature each) and `sources/` |
 | `docs/estimates/<slug>/` | `estimate` | Client request analysis and hour estimate: `analysis.md` (internal), `client.md` (to send) |
 | `docs/deliveries/<branch>.md` | `deliver` | Report of an unattended issues run |
-| `docs/issues/p<1-4>-<slug>.md` | `issue`, `review`, `explain`, `finish`, `health`, `spec-docs`, `tech-lead`, `implement`, `docs-check`, `spec-tests`, `qa`, `qa-docs`, `guidelines`, `ux`; deleted by `fix`, `finish`, `health`, `deliver` | Known problems not fixed yet, one file each, priority in the name |
+| `docs/issues/p<1-4>-<slug>.md` | `issue`, `review`, `explain`, `finish`, `health`, `spec-docs`, `tech-lead`, `implement`, `docs-check`, `spec-tests`, `qa`, `qa-docs`, `guidelines`, `ux`; deleted by `fix`, `finish`, `health`, `deliver`, `qa-docs` (issues whose fix is in `docs/qa/`) | Known problems not fixed yet, one file each, priority in the name |
 | `docs/explain/` | `explain` | HTML pages explaining a change, a module or a feature's logic, with `explain.css` |
 | `docs/health/` | `health` | Dated HTML reports, JSON snapshots, index with trends |
 | `docs/qa/index.md`, `docs/qa/journeys.md` | `qa-docs` | Environments, test accounts (variable names), roles, app-wide UI rules, journeys |

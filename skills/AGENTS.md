@@ -136,8 +136,8 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
   `docs/qa/` — `qa-docs` writes `index.md` and `journeys.md`, `qa` writes `runs/` (also inside `deliver`);
   `docs/ux/` — `ux` writes, nothing else reads it.
 - `docs/issues/` — any skill that finds a problem writes, only with the user's consent (`deliver` without asking, by
-  its policy); deleted (with the fix, in the same diff) by `fix` (also inside `deliver`), `tech-lead` (Bug), `finish` (archiving a proposal with `**Issue:**`) and `health` (finding
-  gone). Never numbered: the priority prefix and slug avoid cross-branch collisions.
+  its policy); deleted (with the fix, in the same diff) by `fix` (also inside `deliver`), `tech-lead` (Bug), `finish` (archiving a proposal with `**Issue:**`), `health` (finding
+  gone) and `qa-docs` (an issue whose fix is in `docs/qa/`; `fix` and `deliver` hand those over to it). Never numbered: the priority prefix and slug avoid cross-branch collisions.
 - Files generated in user projects are in English, except spec pages (`spec-docs --lang`) and pages that follow
   their language (`lang` in the marker on the first line of `docs/spec/index.md`): change proposals, health reports,
   issues, estimate analyses, feature and roadmap pages, `docs/explain/` pages, `docs/ux/` reports and `docs/qa/` (sources keep their own); an estimate's `client.md` follows the client's request (`estimate --lang`).

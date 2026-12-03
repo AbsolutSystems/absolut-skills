@@ -47,6 +47,8 @@ Arguments (`$ARGUMENTS` in Claude Code, plain text after the mention in Codex):
      test of a spec scenario or an error path.
    - `docs` → hand over to `as:agent-docs` or `as:spec-docs` for the affected path, or `as:finish` / drop for a stale
      change proposal; delete the issue when that is done.
+   - Any kind whose fix is in `docs/qa/` (a journey, checkpoint, rule, environment or account) → hand over to
+     `as:qa-docs`, which proposes the change and deletes the issue with it; never edit `docs/qa/` here.
 
    An `S` issue without a contract change is fixed here after the user approves the short plan — with its
    `**Safe because:**` line ([../tech-lead/references/safety-fact.md](../tech-lead/references/safety-fact.md)):

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.23.2
+
+Issues about `docs/qa/` (an outdated journey, a vague checkpoint, a missing account) had no owner: `deliver` and
+`fix` rightly leave `docs/qa/` to `qa-docs`, but `qa-docs` never read `docs/issues/`, so even after the journey was
+corrected the issue stayed open.
+
+- `qa-docs` (steps 2, 3, 5): reads the open issues whose fix is in `docs/qa/` (evidence or suggested fix there, or
+  naming a journey, checkpoint, rule, environment or account), re-checks them, proposes the change in a new
+  **Issues** group, and deletes each issue file with `git rm` in the same write as the applied suggestion.
+- `fix` (step 4): an issue of any kind whose fix is in `docs/qa/` is handed over to `as:qa-docs`.
+- `deliver` (start-up): such issues are not selected and are listed for `as:qa-docs` — the run never edits what
+  checks it.
+- `issue-format.md` (Closing), `qa-format.md` (Ownership): `qa-docs` closes these issues.
+
 ## 1.23.1
 
 A night `qa` run executed every scenario and only then found that Playwright's browsers were not installed: no

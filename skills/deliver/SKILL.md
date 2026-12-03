@@ -37,7 +37,9 @@ The user is still here: settle everything now, then never ask again.
   filtered by the request. Unlike fix step 1, keep the issues named by the `**Issue:**` line of an open proposal: mark
   them with the proposal, which becomes part of the run (the loop continues it).
   `remove-tests` and `docs` issues need a human or another skill, and `perf` issues need a quiet machine and
-  production-like settings an unattended run cannot promise → not selected; list them. Show the table (file,
+  production-like settings an unattended run cannot promise → not selected; list them. Issues of any kind whose fix
+  is in `docs/qa/` are not selected either — the run never edits what checks it — and are listed for `as:qa-docs`,
+  which closes them. Show the table (file,
   kind, priority, effort, module, title) and ask which to take (multi-select, all preselected). None → stop.
 - **Spec lint** — when `docs/spec/` or `docs/features/` exists, run `spec_lint.py` (as in `feature` step 6); any error →
   stop and say which skill fixes it (`as:feature`, `as:spec-docs`) — the done criteria need it `OK`.

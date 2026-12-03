@@ -344,4 +344,4 @@ and embeds the images, so the file can be moved or sent; it is not committed (th
 `as:qa-docs` writes `index.md` and `journeys.md`, and sets up the scripts directory (the configuration and the
 fixture). `as:qa` writes `runs/`, `.qa/` (with the evidence page), the scenario scripts, and adds `.qa/` to `.gitignore` (with
 consent). Feature pages, the spec and `docs/issues/` keep their own owners; `as:qa` and `as:qa-docs` only offer
-issues there.
+issues there, and `as:qa-docs` deletes the issues its applied suggestions resolve.

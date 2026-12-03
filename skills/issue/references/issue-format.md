@@ -88,4 +88,5 @@ else English. Kind, priority and effort values, headings and file names stay Eng
   names.
 - **Closing** — the diff that fixes the problem deletes the file (`git rm`), so the fix and the closed issue land in
   one commit: `as:fix` after a direct fix, `as:finish` when it archives a proposal that links it, `as:health` when a
-  finding with the issue's `**Key:**` is gone. An issue the team decides not to fix is deleted with the user's consent.
+  finding with the issue's `**Key:**` is gone, `as:qa-docs` when an applied suggestion resolves an issue whose fix is
+  in `docs/qa/` (nothing else edits `docs/qa/`, so `as:fix` and `as:deliver` leave those issues to it). An issue the team decides not to fix is deleted with the user's consent.

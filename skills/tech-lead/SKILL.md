@@ -24,6 +24,11 @@ Change proposal format: [references/change-format.md](references/change-format.m
 - Before any choice, explain it as in the host mapping's "Asking the user to choose" — a terse option list is not
   enough to decide.
 - Prefer the least new code that fully solves the problem (see the working principles in the root `AGENTS.md` if present).
+- Known pattern before invention: name the class of problem (race condition, double submit, stale cache, retried
+  side effect, state that must change in a fixed order…) and, when it has an established solution (idempotency key,
+  optimistic lock, outbox, state machine, debounce…), use it and name it in the plan — first the one the project
+  already uses for that problem, then a well-known one. A bespoke solution gets one sentence on why no pattern fits.
+  A pattern is the shape of the fix, not a reason to add layers: never add an abstraction the problem does not need.
 - Converse in the user's language. Artifacts follow the spec language (`lang` in the marker on the first line of `docs/spec/index.md`), else English.
 
 ## Size first
@@ -78,7 +83,7 @@ performance, security, permissions), how success is checked. Stop when you could
 For anything beyond a small change, run 2–3 architecture subagents in parallel, each with a different priority
 (brief "Architecture" in [references/briefs.md](references/briefs.md)): **minimal change**, **clean boundaries**, and,
 when relevant, **scale / future needs**. They run on the model the host mapping names for them; do not ask the user
-about it. Present one comparison table — approach, touched modules, contract changes,
+about it. Present one comparison table — approach, pattern, touched modules, contract changes,
 data/migration, risks, effort — then your recommendation and why. Include "do nothing / reuse X" when it is viable.
 
 ### 4. Decide
@@ -207,12 +212,14 @@ and checked errors it is `inconclusive`. A change at the limiter that alters a c
 2. **Hypotheses** — list likely causes, ranked; verify each against code, logs, tests or a minimal reproduction
    (read-only; parallel subagents with brief "Investigate" when there are several). Discard the disproved ones explicitly.
    **Premise rule:** two hypotheses or two fixes built on the same assumption have failed → state that assumption in one
-   sentence, name an observation that would come out differently if it were false, and make that observation. No
-   third fix before that.
+   sentence, name an observation that would come out differently if it were false, and make that observation. Also
+   ask whether the problem is a known class with an established pattern (see Stance) that the failed fixes
+   reinvented in part — then that pattern is the next fix. No third fix before that.
 3. **Root cause** — state it with evidence (file, line, input). Check the other callers and the data the root cause
    reached, and state the safety fact of the planned fix — the `**Safe because:**` line of
    [references/safety-fact.md](references/safety-fact.md), with its evidence level.
-4. **Plan** — a failing test first (tagged with the scenario ID), the fix at the root cause, checks of the other
+4. **Plan** — a failing test first (tagged with the scenario ID), the fix at the root cause (named after its
+   pattern when one fits, see Stance), checks of the other
    callers, data repair if needed. A specification gap gets a small change proposal adding the missing `error`/`edge`
    scenario; a pure bug needs none.
 5. **Handoff** — ask for approval of the plan, then implement it: the failing test first, then the fix, then the

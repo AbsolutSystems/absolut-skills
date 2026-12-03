@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.23.3
+
+A `deliver` run stopped after two fixes of one problem; the user suggested a simpler fix, and the agent agreed it was
+simpler — and a named design pattern. Neither the fixes nor the premise check had asked whether the problem was a
+known class with an established solution.
+
+- `tech-lead` (Stance): known pattern before invention — name the class of problem and, when it has an established
+  solution, use it and name it in the plan (the project's own first); a bespoke solution says why no pattern fits;
+  a pattern never justifies an abstraction the problem does not need.
+- `tech-lead` (Options, brief Architecture): each option names its pattern; the comparison table has a pattern column.
+- `tech-lead` (Bug, premise rule and plan): after two failed fixes, also ask whether they partly reinvented a known
+  pattern; the planned fix is named after its pattern when one fits.
+- `deliver` (stage brief `Premise only:`): the same question in a Fix stage under the premise rule.
+- Not run: a real `deliver` run with a returning problem.
+
 ## 1.23.2
 
 Issues about `docs/qa/` (an outdated journey, a vague checkpoint, a missing account) had no owner: `deliver` and

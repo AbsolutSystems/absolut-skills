@@ -40,9 +40,12 @@ Return:
 2. Changes — modules and files to add or modify; new or changed public contract (operations, events, endpoints).
 3. Data — schema changes, migrations, backfill.
 4. Fit — how it follows or bends the project's architecture rules.
-5. Risks — what can go wrong; compatibility and rollout concerns.
-6. Effort — S / M / L with a one-line justification.
-7. When this option is the wrong choice.
+5. Pattern — the established design pattern this option applies (one the project already uses for this problem
+   first, then a well-known one), with the file that already uses it if any; "none" with one sentence on why no
+   pattern fits. Never add an abstraction only to match a pattern.
+6. Risks — what can go wrong; compatibility and rollout concerns.
+7. Effort — S / M / L with a one-line justification.
+8. When this option is the wrong choice.
 Be concrete and honest about downsides; do not pad.
 ```
 

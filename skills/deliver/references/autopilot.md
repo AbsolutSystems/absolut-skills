@@ -166,7 +166,8 @@ Repair only: failing output of the previous attempt: {output}
 Fixed earlier in this run: {review findings, QA failures and issues the stages table marks fixed, with their commits}
 Premise only: this problem came back after {earlier fix: commit and one line}. Before fixing, state in one sentence
 the assumption that fix rested on, name an observation that would come out differently if it were false, make it,
-and fix from what it shows. Report the assumption, the observation and its result under Assumptions.
+and fix from what it shows. Check whether the problem is a known class with an established pattern the earlier fix
+reinvented in part; if so, fix with that pattern and name it. Report the assumption, the observation and its result under Assumptions.
 
 Read {skill path}/SKILL.md and follow it for this stage only, with the policy in
 {deliver skill path}/references/autopilot.md replacing every question and approval. If you cannot start subagents,

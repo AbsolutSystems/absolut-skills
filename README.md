@@ -338,7 +338,8 @@ between technical options. It behaves like a tech lead:
 1. **Grounds** the topic in code, `AGENTS.md` and the spec before asking anything: parallel exploration subagents
    trace the flow and name the key files, which it then reads itself.
 2. **Clarifies** with targeted questions, and challenges the request when a smaller or existing solution fits.
-3. **Compares** 2–3 architectures from parallel subagents (minimal change / clean boundaries / scale) and recommends one.
+3. **Compares** 2–3 architectures from parallel subagents (minimal change / clean boundaries / scale), each naming
+   the design pattern it applies (the project's own first; a bespoke one says why no pattern fits), and recommends one.
 4. Records the **decision and proposed scenarios** in `docs/spec/changes/<slug>.md` — module pages keep describing
    current behaviour until `as:finish` merges the proposal and archives it in `docs/spec/changes/archive/` (decision log).
 5. Writes the **plan** (steps, tests per scenario ID, risks), saves it as a checklist in the proposal's `## Plan`
@@ -352,7 +353,7 @@ an event, a library's behaviour), a script that runs the real code; a fact it ca
 the cheapest check ([levels](skills/tech-lead/references/safety-fact.md)).
 
 Bugs follow their own path: reproduce, find the violated or missing scenario, verify hypotheses (two that failed on
-one assumption → that assumption is tested before a third), root cause and the safety fact of the fix, then a
+one assumption → that assumption is tested, and a known pattern for the problem considered, before a third), root cause and the safety fact of the fix, then a
 failing test first; after you approve the plan it implements the fix and suggests `/as:finish`. A bug you defer is
 saved to `docs/issues/` with its root cause. No production code is written before you approve the plan.
 

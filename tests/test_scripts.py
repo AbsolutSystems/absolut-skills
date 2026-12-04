@@ -552,3 +552,26 @@ def test_qa_scripts_results_are_green_only_without_failures_and_noise():
     assert found["wishlist-save"]["state"] == "green"
     assert found["wishlist-save"]["checkpoints"] == [
         {"id": "wishlist-save-1", "viewport": "desktop", "screenshot": ".qa/r/wishlist-save-1.png", "noise": []}]
+
+
+def test_doctor_checks_tauri_build_cache_sweep(tmp_path, monkeypatch):
+    (tmp_path / "desktop/src-tauri").mkdir(parents=True)
+    (tmp_path / "desktop/src-tauri/Cargo.toml").write_text("[package]\n")
+    (tmp_path / "desktop/package.json").write_text('{"scripts": {"dev": "vite"}}')
+    git(tmp_path, "init", "-q", "-b", "main")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("doctor.shutil.which", lambda name: None if name == "cargo-sweep" else "/bin/" + name)
+
+    def tauri():
+        return {(c["status"], c["detail"], c["fix"]) for c in doctor(tmp_path, date(2026, 6, 1))["checks"]
+                if c["area"] == "tauri"}
+
+    assert tauri() == {
+        ("WARN", "desktop: no package.json script running cargo sweep", "as:init"),
+        ("WARN", "cargo-sweep not installed", "cargo install cargo-sweep"),
+    }
+    (tmp_path / "desktop/package.json").write_text('{"scripts": {"clean:target": "cargo sweep --time 1 src-tauri"}}')
+    monkeypatch.setattr("doctor.shutil.which", lambda name: "/bin/" + name)
+    assert tauri() == {("OK", "cargo-sweep and the sweep script in 1 Tauri app(s)", "")}
+    (tmp_path / "desktop/src-tauri/Cargo.toml").unlink()  # not a Tauri project: nothing to check
+    assert tauri() == set()

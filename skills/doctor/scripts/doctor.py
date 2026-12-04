@@ -229,6 +229,29 @@ def health(root: Path, today: date) -> list[dict]:
     return [check("health", "WARN" if stale else "OK", f"last run {days} days ago", "as:health" if stale else "")]
 
 
+def tauri(root: Path, files: list[str]) -> list[dict]:
+    """Tauri apps: cargo-sweep on this machine and a package.json script that sweeps src-tauri's build cache."""
+    apps = sorted({PurePosixPath(f).parent.parent for f in files
+                   if PurePosixPath(f).parts[-2:] == ("src-tauri", "Cargo.toml")})
+    result = []
+    for app in apps:
+        where = "repository root" if str(app) == "." else str(app)
+        package = root / app / "package.json"
+        scripts = {}
+        if package.is_file():
+            try:
+                scripts = json.loads(package.read_text(encoding="utf-8")).get("scripts") or {}
+            except json.JSONDecodeError:
+                pass
+        if not any("cargo sweep" in str(command) for command in scripts.values()):
+            result.append(check("tauri", "WARN", f"{where}: no package.json script running cargo sweep", "as:init"))
+    if apps and shutil.which("cargo-sweep") is None:
+        result.append(check("tauri", "WARN", "cargo-sweep not installed", "cargo install cargo-sweep"))
+    if apps and not result:
+        result.append(check("tauri", "OK", f"cargo-sweep and the sweep script in {len(apps)} Tauri app(s)"))
+    return result
+
+
 def tools() -> list[dict]:
     missing = [f"{name} — {use}" for name, use in TOOLS.items() if shutil.which(name) is None]
     if not missing:
@@ -240,7 +263,8 @@ def doctor(root: Path, today: date) -> dict:
     files = git("ls-files", "-co", "--exclude-standard").splitlines()
     return {"checks": [
         *principles(root), *agent_files(root, files), *guidelines_index(root, files), *assets(root),
-        *proposals(root, today), *issues(root), *health(root, today), *qa_scripts(root), *tools(),
+        *proposals(root, today), *issues(root), *health(root, today), *qa_scripts(root), *tauri(root, files),
+        *tools(),
     ]}
 
 

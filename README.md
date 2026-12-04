@@ -320,7 +320,8 @@ fixes it: the working principles block (missing, older version → `as:init`, cu
 without `CLAUDE.md` or with a symlink, `.guidelines/` files missing from the app index or listed but absent,
 outdated copies of `health.css` / `explain.css`, spec and feature page lint errors, change proposals untouched for 30+
 days, open issues per priority, when `as:health` last ran, with `as:qa` scenario scripts what they need (the fixture copy, `@playwright/test`, the
-Playwright browsers on this machine), the CLI tools the skills use (`gh`, `uvx`, `npx`), and on
+Playwright browsers on this machine), for a Tauri app `cargo-sweep` and the
+`clean:target` script (→ `as:init`), the CLI tools the skills use (`gh`, `uvx`, `npx`), and on
 Claude Code the recommended Anthropic plugins
 ([`references/recommended-plugins.md`](references/recommended-plugins.md)) with the install command.
 
@@ -585,8 +586,11 @@ Inspired by [ponytail](https://github.com/DietrichGebert/ponytail); the architec
 step of `review`, the mutation check of `deliver` and the Performance path of `tech-lead` by
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT).
 
-At the end it checks the recommended Anthropic plugins (see `help` below) and installs missing ones after you
-agree.
+In a Tauri project it offers to install [`cargo-sweep`](https://github.com/holmgr/cargo-sweep) and to add
+`"clean:target": "cargo sweep --time 1 src-tauri"` to `package.json`, so `src-tauri/target/` does not grow by
+gigabytes with every build, and the command with its purpose to `## Commands` in `AGENTS.md`, so an agent
+suggests it when `target/` grows again. At the end it checks the recommended Anthropic plugins (see `help` below)
+and installs missing ones after you agree.
 
 Order matters: `agent-docs` settles apps, modules and boundaries cheaply; `spec-docs` reuses that and asks only about
 behaviour; links are added once the spec pages exist.

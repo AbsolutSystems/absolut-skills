@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.24.0
+
+A Tauri app's `src-tauri/target/` grows by gigabytes with every build and nothing in the project cleaned it.
+
+- `init` (new step 6, Tauri build cache): in a repository with `src-tauri/Cargo.toml`, asks whether to install
+  `cargo-sweep` and to add `"clean:target": "cargo sweep --time 1 src-tauri"` to the `package.json` next to
+  `src-tauri/`, and the command with what it is for and that it needs `cargo-sweep` to the `## Commands` section of
+  that app's `AGENTS.md`, so an agent suggests it when `target/` grows again; installs or edits nothing without
+  consent. Recommended plugins move to step 7.
+- `doctor` (`doctor.py`): for each Tauri app warns when no `package.json` script runs `cargo sweep` (→ `as:init`) and
+  when `cargo-sweep` is not installed (→ `cargo install cargo-sweep`).
+
 ## 1.23.3
 
 A `deliver` run stopped after two fixes of one problem; the user suggested a simpler fix, and the agent agreed it was

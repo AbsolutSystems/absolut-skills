@@ -8,7 +8,7 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
 ## Contents
 
 - `help` — installation check, workflow guide.
-- `init` — orchestrates `agent-docs` → `spec-docs` → links → working principles → recommended plugins.
+- `init` — orchestrates `agent-docs` → `spec-docs` → links → working principles → Tauri build cache → recommended plugins.
 - `agent-docs` — `AGENTS.md`/`CLAUDE.md` hierarchy and `.guidelines/`.
 - `spec-docs` — Markdown module contracts in `docs/spec/` (migrates legacy HTML); owns `references/markdown-format.md`,
   `scripts/spec_lint.py` and `references/product-check.md` (the product-owner brief, also run by `tech-lead`, `finish`, `qa`

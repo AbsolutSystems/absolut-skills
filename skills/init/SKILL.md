@@ -91,7 +91,24 @@ next steps:
 - `as:doctor` — later, a quick check that the repository is still up to date with `as`.
 - `as:help` — how to work day to day with these commands, the recommended plugins and plan mode.
 
-### 6. Recommended plugins
+### 6. Tauri build cache
+
+Skip unless the repository has a Tauri app (a `src-tauri/Cargo.toml`). Its `src-tauri/target/` grows by gigabytes
+with every build; `cargo-sweep` removes build artifacts not used for a day. For each Tauri app:
+
+- `cargo-sweep` not on `PATH` → ask whether to run `cargo install cargo-sweep`.
+- No script running `cargo sweep` in the `package.json` next to `src-tauri/` → show the line
+  `"clean:target": "cargo sweep --time 1 src-tauri"` and ask whether to add it to `scripts` (minimal edit, keep the
+  file's formatting). A `clean:target` script with another command: show it and ask before replacing it.
+- The script exists (or was just added) but the `## Commands` section of the `AGENTS.md` for that `package.json`'s
+  directory (the app's, else the root one; created by step 2) does not mention it → ask whether to add the line,
+  with the project's package manager (from its lock file):
+  `` - `<pm> run clean:target` — removes Rust build artifacts in `src-tauri/target/` unused for a day; run it when
+  `target/` grows large (tens of GB). Needs `cargo-sweep` (`cargo install cargo-sweep`). ``
+
+Never install or edit without consent; report each result. `as:doctor` reports both.
+
+### 7. Recommended plugins
 
 On Codex, say these are Claude Code plugins and skip.
 

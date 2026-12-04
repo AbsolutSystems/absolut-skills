@@ -20,8 +20,9 @@ the code is `as:docs-check`, the state of the code itself is `as:health`.
    `detail`, `fix`): working principles block, agent docs pairs, guidelines index and apps without guidelines,
    stylesheet copies, change proposals untouched for 30+ days, issues per priority and misnamed issue files, the last
    `as:health` run, with a `## Scripts` section in `docs/qa/index.md` the copy of `qa-fixture.ts`, `@playwright/test`
-   in the scripts directory's `package.json` and the Playwright browsers on this machine, and the tools `gh`, `uvx`,
-   `npx`. It checks the repository's top level from any subdirectory.
+   in the scripts directory's `package.json` and the Playwright browsers on this machine, for a Tauri app
+   (`src-tauri/Cargo.toml`) `cargo-sweep` and a `package.json` script running `cargo sweep`, and the tools `gh`,
+   `uvx`, `npx`. It checks the repository's top level from any subdirectory.
    `ERROR` → report the message and stop. Without `python3`, check the same by hand, reading the files named above.
 2. **Spec lint** — when `docs/spec/` or `docs/features/` exists, run `python3 <spec-docs skill
    directory>/scripts/spec_lint.py` ([../spec-docs/scripts/spec_lint.py](../spec-docs/scripts/spec_lint.py)) and count
@@ -39,5 +40,6 @@ the code is `as:docs-check`, the state of the code itself is `as:health`.
 
    Then at most three next steps, most useful first. Typical ones: `as:init` for a missing or older working
    principles block (it shows the change and asks), `as:agent-docs` for broken agent docs pairs or index,
-   `as:guidelines <app> testing` for an app without guidelines, `as:health` when it never ran or is stale.
+   `as:guidelines <app> testing` for an app without guidelines, `as:health` when it never ran or is stale,
+   `as:init` for a Tauri app without the `cargo sweep` script.
    `as:docs-check` is the next step when the user wants to know whether the docs still match the code.

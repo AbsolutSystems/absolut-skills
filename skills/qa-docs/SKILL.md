@@ -38,7 +38,8 @@ or source. Then fan out one read-only subagent per front end with the brief in
 [references/analysis.md](references/analysis.md); without subagents, run it in the main thread.
 
 Optional, when the app answers on a local URL and the host has a browser tool: open the main screens once to confirm
-the routes found in the code, without logging in or submitting anything. Say in one line if it was skipped.
+the routes found in the code, without logging in or submitting anything, in one tab, then close the browser (`browser_close`). Say in one line if
+it was skipped.
 
 ### 3. Draft or drift
 

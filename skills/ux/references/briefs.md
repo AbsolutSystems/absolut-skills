@@ -20,7 +20,8 @@ Browser tool: {tool names from the host mapping}
 Budget: {about 40 actions unless the user said otherwise}
 
 Use only the browser: do not read the application's source or its docs, and use nothing the persona would not know
-(no typed URLs of inner pages, no knowledge of where things "should" be). Find controls in the page snapshot
+(no typed URLs of inner pages, no knowledge of where things "should" be). Work in the tab that is open: do not open new tabs or windows (each one stays open on the user's screen); if the
+app opens one, close it with the browser tool before you return. Find controls in the page snapshot
 (accessibility tree), but choose among them by what is visible and labelled on the screen. At every step, before you
 act, note what you were looking for and what on the screen made you choose your action. When several controls could
 be the one, when nothing looks right, when you went the wrong way, or when the page gave no sign that your action

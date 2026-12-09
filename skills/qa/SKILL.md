@@ -116,6 +116,10 @@ and drop findings the evidence does not show. Go to step 6.
 
 Without subagents, execute each scenario yourself by the same brief, and keep only the sections it asks to return.
 
+When the last executor or the explorer has returned, close the browser (`browser_close` in the host mapping) — also
+when the run stops after Preflight opened the URL. Nothing later uses it: judges read screenshots, scripts run their
+own Playwright.
+
 ### 4. Judge
 
 For each executed scenario, a fresh judge subagent with the Judge brief: expected outcomes, the feature criteria it

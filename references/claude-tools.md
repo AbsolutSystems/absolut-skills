@@ -53,7 +53,9 @@
   `browser_navigate`, `browser_snapshot` (accessibility tree — find controls here, not by guessing selectors),
   `browser_click`, `browser_type`, `browser_fill_form`, `browser_resize`, `browser_take_screenshot` (`filename`
   relative to the project root, e.g. `.qa/<run>/checkout-guest-2-mobile.png` — it writes only inside the session's workspace),
-  `browser_console_messages`, `browser_network_requests`, `browser_evaluate` (only to reset test data), `browser_close`.
+  `browser_console_messages`, `browser_network_requests`, `browser_evaluate` (only to reset test data), `browser_tabs`, `browser_close`.
+  Every new tab is a new Chrome window that stays open after the session: subagents work in the open tab, and the skill
+  calls `browser_close` when its browser work ends.
   They are deferred tools: a subagent loads them first with ToolSearch (`select:<names>`) — say so in the brief. The
   tool also leaves logs and page snapshots in `.playwright-mcp/` in the project root: gitignore it with `.qa/`.
   Missing → `claude plugin install playwright@claude-plugins-official`, then restart the session. Subagents share the

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.24.1
+
+After `as:qa` runs dozens of Chrome windows stayed open: the executor brief started every scenario on "a new page"
+(in the Playwright MCP tool each new page is a new window) and no skill closed the browser.
+
+- `qa`, `ux` (briefs): executors, the explorer and walkers work in the open tab, open no new tabs or windows and close
+  any the app opened before they return.
+- `qa` (step 3), `ux` (step 3), `qa-docs` (step 2): close the browser (`browser_close`) when the browser work ends, also
+  when the run stops after opening it.
+- `claude-tools.md`: lists `browser_tabs` and says why a skill keeps to one tab and closes the browser.
+
 ## 1.24.0
 
 A Tauri app's `src-tauri/target/` grows by gigabytes with every build and nothing in the project cleaned it.

@@ -22,7 +22,8 @@ an ID replaced by '-'
 Browser tool: {tool names from the host mapping}
 
 Use only the browser: do not read the application's source or its docs — you test what a user sees. Start from a
-clean state: a new page, logged out unless the scenario says otherwise. Find controls in the page
+clean state: {base URL} in the tab that is open, logged out unless the scenario says otherwise. Work in the tab that is open: do not open new tabs or windows (each one stays open on the user's screen); if the
+app opens one, close it with the browser tool before you return. Find controls in the page
 snapshot (accessibility tree), not by guessing selectors. Perform the steps as a user would — type, click, wait for
 the page to settle. After every step take a screenshot of the visible page (first viewport only) — it proves the
 step to a person, also when nothing is checked there. At each checkpoint, for each viewport, take a full-page screenshot. Read the console messages
@@ -145,7 +146,8 @@ Screenshots: {.qa/<run>/} — name each F<n>[-<step>].png
 Browser tool: {tool names from the host mapping}
 Budget: {about 30 actions unless the user said otherwise}
 
-Use only the browser: do not read the application's source or its docs. Try, where the area allows: empty, too long, invalid and special-character input (emoji, RTL text, HTML), submitting
+Use only the browser: do not read the application's source or its docs. Work in the tab that is open: do not open new tabs or windows (each one stays open on the user's screen); if the
+app opens one, close it with the browser tool before you return. Try, where the area allows: empty, too long, invalid and special-character input (emoji, RTL text, HTML), submitting
 twice, back and refresh in the middle of a flow, opening a step's URL directly, a narrow (390 px) and a wide
 viewport, slow actions (leaving a form open), and a role that should not get in. Read the console and the network
 after every action. Stay inside {base URL} and the test data; never pay, send e-mails or delete data outside it.

@@ -49,6 +49,9 @@ what it looked for, saw and did; it does not judge. Keep its returned sections.
 
 Without subagents, walk each goal yourself by the same brief and keep only the sections it asks to return.
 
+When the last walk has returned, close the browser (`browser_close` in the host mapping) — also when the run stops
+after the browser was opened. Reviewers do not use it.
+
 ### 4. Review
 
 For each walk, a fresh reviewer subagent with the Reviewer brief: the persona and goal, the walker's sections with

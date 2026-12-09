@@ -231,5 +231,6 @@ the worktree (`git worktree remove <path>`) — only after the user confirms.
 ### 9. Summary
 
 Findings per severity (fixed, saved as issues, or posted), proven and refuted counts, merge check, coverage, and what was not checked. Branch
-mode, next steps: `/commit-commands:commit-push-pr` (Claude Code, if installed); if the diff touches authentication,
-authorisation, input handling, secrets or data access, suggest `/claude-security` on the branch's changes.
+mode, next steps in this order (Claude Code, if installed): if the diff touches authentication, authorisation, input
+handling, secrets or data access, commit with `/commit-commands:commit` and scan the branch's commits with
+`/claude-security` (it scans committed changes, not the working tree); then `/commit-commands:commit-push-pr`.

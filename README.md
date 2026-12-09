@@ -641,8 +641,10 @@ drift, new behaviour, its tests, stale docs.
 6. **Spec** — merges the branch's change proposal (plan, scenarios, `Verify`, IDs still free on the default branch),
 then drift in touched modules: intended (spec updated) or regression (fixed as a bug).
 7. **Contract tests** — writes tests for uncovered scenarios, tagged with scenario IDs.
-8. **Agent docs** — refreshes `AGENTS.md` for touched directories. 9. **Summary** — nothing is committed; suggests
-`/commit-commands:commit-push-pr`, and `/claude-security` when the diff touches security-sensitive code.
+8. **Agent docs** — refreshes `AGENTS.md` for touched directories. 9. **Summary** — nothing is committed; next steps
+in order: remaining changes (open items, `as:design-system`, `as:feature`), `as:qa branch` on the working tree, then —
+when the diff touches security-sensitive code — a commit and `/claude-security` on the branch's commits, and
+`/commit-commands:commit-push-pr` last.
 
 Simplify runs before review so the review sees the code that ships. In Claude Code simplify uses the built-in `/simplify`
 when the version has it; elsewhere the criteria in `skills/finish/references/review.md`. The review is

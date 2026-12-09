@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.26.1
+
+`finish` ended with next steps in a misleading order: the PR first, then "before it" a `/claude-security` scan (which
+reads committed changes, not the working tree), a browser check, and a feature page edit after the checks.
+
+- `finish` step 9: next steps are a numbered list in a fixed order — remaining changes (open items,
+  `as:design-system`, `as:feature`), `as:qa branch` on the working tree, then for security-sensitive diffs a commit
+  and `/claude-security` on the branch's commits, and `/commit-commands:commit-push-pr` last.
+- `review` step 9 (branch mode): commit and scan before `/commit-commands:commit-push-pr`, in that order.
+
 ## 1.26.0
 
 Applications got a new look per screen: nothing in `as` settled how an application looks, and the recommended

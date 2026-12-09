@@ -144,10 +144,19 @@ descriptions of the new code. This also links new spec pages.
 ### 9. Summary
 
 Short summary: code simplified, review fixes, proposals merged or kept open, spec scenarios added/changed/removed, tests added (with scenario IDs),
-docs updated, issues saved and closed, open items (unfixed findings, unclassified drift, failing tests, proposal `**Rollout:**` items). Do not commit. Next steps:
-`/commit-commands:commit-push-pr` (or `/commit-commands:commit`) — Claude Code only, if installed; a teammate reviews the
-PR with `as:review <PR>`. If the diff touches authentication, authorisation, input handling, secrets or data access,
-first suggest a security scan of the branch's changes with `/claude-security` (Claude Code only, if installed).
-If `docs/qa/` exists and the diff touches the web front end, suggest checking it in a browser with `as:qa branch`
-(the app running). If `docs/design/index.md` exists and the branch added a component or token it does not list,
-suggest `as:design-system` to record it.
+docs updated, issues saved and closed, open items (unfixed findings, unclassified drift, failing tests, proposal `**Rollout:**` items). Do not commit.
+
+Next steps, as a numbered list in this order — only the ones that apply. Whatever changes the branch must happen before
+whatever checks it, and the PR comes last, once the checks pass:
+
+1. Changes still to make: the open items above; `as:design-system` to record a component or token the branch added
+   that `docs/design/index.md` does not list; `as:feature docs/features/<slug>` for a decision the feature page should
+   record that step 6 did not write.
+2. If `docs/qa/` exists and the diff touches the web front end: `as:qa branch` (the app running) — it checks the working
+   tree, so it needs no commit.
+3. If the diff touches authentication, authorisation, input handling, secrets or data access: commit with
+   `/commit-commands:commit`, then scan the branch's commits with `/claude-security` (it scans committed changes, not
+   the working tree); fixes from the scan are committed too.
+4. `/commit-commands:commit-push-pr` (with step 3 done, only the push and PR are left) — then a teammate reviews the PR with `as:review <PR>`.
+
+`/commit-commands:*` and `/claude-security` are Claude Code only, if installed.

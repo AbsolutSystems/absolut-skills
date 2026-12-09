@@ -40,6 +40,7 @@ Do not assume these; return **blocked** with the question, the options and your 
 
 - Size: a feature phase always gets a change proposal with a `## Plan`, whatever its size (`as:finish` closes the
   phase through it). The "Beyond one feature" redirect to `as:roadmap` never applies to a phase.
+- Branch: never asked — the run is already on its own branch (start-up).
 - Clarify: answer from the page, its sources, the code and the start-up decisions; the rest by the rule.
 - Options: run the architecture subagents when the size calls for them, then pick your recommendation; the table and
   the reason go to `## Decision` as usual.

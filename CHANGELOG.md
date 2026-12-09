@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.25.0
+
+A feature written with `as:feature` on `main` was planned with `as:tech-lead` and implemented with `as:implement` on
+`main` too: no skill suggested a branch for it.
+
+- `tech-lead` (new section Branch, Feature step 5 and Bug step 5): on the default branch or a detached HEAD, asks in
+  the same batch as the proposal or plan approval, before the first write: create `<slug>` (`fix/<slug>` for a bug)
+  with `git switch -c` — recommended, uncommitted changes such as a new feature page move with it — a worktree with
+  `as:worktree-create`, or stay. On another branch it only names it.
+- `implement` (step 1): the same question when it starts on the default branch.
+- `deliver` (`autopilot.md`): the branch question is never asked — the run is already on its own branch.
+
 ## 1.24.1
 
 After `as:qa` runs dozens of Chrome windows stayed open: the executor brief started every scenario on "a new page"

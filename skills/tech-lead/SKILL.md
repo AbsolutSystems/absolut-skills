@@ -103,7 +103,7 @@ draft (or add the missing one) and say what changed and why; a written rule to r
 criterion or a decision of a feature page changes only with `as:feature`).
 
 Show a short summary of the scenarios, with what the product check changed, and ask before writing
-`docs/spec/changes/<slug>.md`. A proposal for a feature phase
+`docs/spec/changes/<slug>.md` — with the [branch](#branch) question in the same batch. A proposal for a feature phase
 carries the `**Feature:**` meta line, and after writing it set that phase to `🔄 in progress` with a link to the
 proposal on the feature page (format: [../feature/references/feature-format.md](../feature/references/feature-format.md)).
 A change that serves a documented feature outside its roadmap: ask whether to add it as a phase (`as:feature`).
@@ -111,6 +111,20 @@ A change that serves a documented feature outside its roadmap: ask whether to ad
 If `docs/spec/` does not exist, offer to write the proposal anyway (it creates `docs/spec/changes/`) or keep the
 scenarios only in the plan. If the spec still has legacy `*.html` pages, read them as they are, write the proposal in
 Markdown, and suggest `as:spec-docs` to migrate the rest.
+
+### Branch
+
+The work lands on a branch of its own, not on the default branch: `as:implement` finds the proposal by its slug in
+the branch name, and `as:finish` and `as:review` compare against the default branch. When the current branch is the
+default branch (`git symbolic-ref --short refs/remotes/origin/HEAD`, else `main` or `master`) or HEAD is detached,
+ask before the first write — the proposal, or the first code on a path without one:
+
+- create `<slug>` (bug fixes: `fix/<slug>`) from here with `git switch -c` — recommended; uncommitted changes, such as
+  a feature page just written by `as:feature`, move with it;
+- a worktree with `as:worktree-create <slug>`, then continue there in a new session — when other work stays here;
+- stay on the default branch.
+
+Already on another branch → keep it; say its name in one line.
 
 ### 6. Plan
 
@@ -222,7 +236,7 @@ and checked errors it is `inconclusive`. A change at the limiter that alters a c
    pattern when one fits, see Stance), checks of the other
    callers, data repair if needed. A specification gap gets a small change proposal adding the missing `error`/`edge`
    scenario; a pure bug needs none.
-5. **Handoff** — ask for approval of the plan, then implement it: the failing test first, then the fix, then the
+5. **Handoff** — ask for approval of the plan, with the [branch](#branch) question in the same batch, then implement it: the failing test first, then the fix, then the
    tests of the module and of the other callers. A fix that spans several modules or needs a data repair goes through
    plan mode as in Feature step 7. A specification-gap proposal gets the approved plan in its `## Plan` section, as in
    Feature step 6. A fixed bug that had an issue in `docs/issues/` deletes it with `git rm` in the same diff (through

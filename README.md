@@ -109,7 +109,8 @@ On a large project specify 2–3 central modules first and add more later with `
 
 ```text
 /as:tech-lead I want customers to cancel single items of an order
-    → grounds in code and spec, asks, compares options, writes docs/spec/changes/cancel-items.md with ## Plan
+    → grounds in code and spec, asks, compares options; on main offers the branch cancel-items first
+    → writes docs/spec/changes/cancel-items.md with ## Plan
     → implements a small change after approval, or hands off to plan mode
 /as:implement                       # (new session) continues the first unticked step of the plan
 /as:finish                          # simplify, review, merge the proposal into the spec, missing tests, docs

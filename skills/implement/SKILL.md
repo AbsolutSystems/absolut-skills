@@ -20,7 +20,9 @@ Arguments (`$ARGUMENTS` in Claude Code, plain text after the mention in Codex):
 
 1. **Find the proposal** — open proposals in `docs/spec/changes/*.md` whose slug is in the branch name or commit
    messages since the merge-base with the default branch; several or none → list them and ask. No `## Plan` section →
-   stop and suggest `as:tech-lead`. Read the proposal, the `AGENTS.md` files of its modules and the linked spec pages.
+   stop and suggest `as:tech-lead`. On the default branch or a detached HEAD → ask first, as in
+   [tech-lead](../tech-lead/SKILL.md#branch): create `<slug>` with `git switch -c` (recommended), a worktree, or stay.
+   Read the proposal, the `AGENTS.md` files of its modules and the linked spec pages.
 2. **Baseline** — run the test commands from the relevant `AGENTS.md` files. Failures → report and ask whether to
    continue (they would hide the effect of the steps).
 3. **Next step** — the first unticked `- [ ]` step (or `--step <n>`); within milestones, in order. Say which step and

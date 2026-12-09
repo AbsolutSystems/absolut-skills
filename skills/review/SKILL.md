@@ -103,7 +103,7 @@ For each package, in parallel, one read-only subagent per lens with the
 |------|--------|------|
 | Correctness and security | bugs, edge cases, error handling, concurrency and transactions, injection, authorization, secrets, data loss, behaviour under load | always |
 | Goal and contract | the goal is reached, callers and consumers still work, spec scenarios and public API kept or intentionally changed, risky logic without a test, written project rules (`AGENTS.md`, `.guidelines/`) kept | always |
-| UI | loading, error and empty states, dead controls, rendering of missing data, double submit and stale state, accessibility that blocks use | the package has UI files |
+| UI | loading, error and empty states, dead controls, rendering of missing data, double submit and stale state, accessibility that blocks use, departures from `docs/design/index.md` when it exists (a raw value where a token exists, a hand-built control where the system has a component, a state that breaks its pattern) | the package has UI files |
 
 Reviewers, verifiers and provers (step 6) are judgement subagents: where the host mapping offers a stronger model for them, ask the
 user first, once — not when the skill that follows this one (`finish`, `deliver`) already has the answer.

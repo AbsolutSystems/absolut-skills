@@ -62,7 +62,8 @@ Trigger: read before adding a page, a component or client-side state.
   are tested; i18n.
 - Conflicts: two state libraries; raw HTML controls next to design-system components; hand-written API types next to
   generated ones; server state copied into local state.
-- Ask: the design system and where its components live; supported browsers and devices; accessibility level expected.
+- Ask: the design system and where its components live (when `docs/design/index.md` exists, link it instead of
+  describing tokens, components or patterns here); supported browsers and devices; accessibility level expected.
 
 ## libraries
 

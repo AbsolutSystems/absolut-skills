@@ -58,6 +58,7 @@ Point either host at a local clone instead of `AbsolutSystems/absolut-skills`, e
 | analyse and price a client's feature request | `/as:estimate` |
 | talk through the direction of a whole application or a large module and split it into stages (one feature each) | `/as:roadmap` |
 | keep a feature's why, acceptance criteria, user flow (with mockups to choose from), roadmap and sources (PDF, e-mails) in one place | `/as:feature` |
+| settle how the application looks once (directions to choose from, tokens, components, patterns), so every screen follows it | `/as:design-system` |
 | continue an approved plan, also in a new session | `/as:implement` (also starts on its own) |
 | deliver a whole documented feature, or fix all saved problems, unattended (e.g. overnight) | `/as:deliver` |
 | wrap up a feature before the PR (simplify, review, spec, tests, docs) | `/as:finish` (also starts on its own) |
@@ -156,7 +157,8 @@ Bigger than one feature — a whole application, a large module, a direction? St
     → what exists today, then a product-level discussion: users, capabilities, rules, order — no technical design
     → sizes it: one feature → sends you to /as:feature; several → a roadmap
     → docs/roadmap/customer-self-service/index.md: direction, agreed capabilities, decisions, stages (one feature each),
-      the map of screens; on request, mockups of the application's frame (for a new application also its look, in versions)
+      the map of screens; on request, mockups of the application's frame
+/as:design-system                                # a new application: settle its look before the first feature's mockups
 /as:feature docs/roadmap/customer-self-service   # documents the next planned stage as a feature, linked both ways
 /as:roadmap docs/roadmap/customer-self-service   # later: refresh stage statuses, record what changed in the direction
 ```
@@ -247,7 +249,8 @@ It reviews flow and behaviour, not visual design, and changes no code.
 In Claude Code, `as:tech-lead` hands medium and large changes to **plan mode** (Shift+Tab): Claude plans without
 editing and implements after you approve. In Codex, ask for a plan and say not to edit until you approve it.
 `as` works with the recommended Anthropic plugins (`/as:help` shows which are installed): `commit-commands` for commits
-and PRs, `claude-security` for security-sensitive changes, `frontend-design` for UI, `playwright` for `as:qa` and `as:ux`.
+and PRs, `claude-security` for security-sensitive changes, `frontend-design` for one-off pages outside an application's
+design system (`as:design-system` settles the application's own), `playwright` for `as:qa` and `as:ux`.
 
 ### What gets written where
 
@@ -260,9 +263,10 @@ and PRs, `claude-security` for security-sensitive changes, `frontend-design` for
 | `docs/spec/changes/archive/` | `finish` | Merged proposals — the decision log |
 | `docs/features/<slug>/` | `feature`; phase status by `tech-lead`, `finish`; `delivery.md` by `deliver`; `acceptance.md` and `acceptance/` by `audit` | Feature page (why, acceptance criteria, user flow, roadmap, decisions), `sources/` kept verbatim and optional `mockups/` |
 | `docs/roadmap/<slug>/` | `roadmap`; a stage's feature link by `feature` | Product direction of an application or a large module: agreed capabilities, decisions, stages (one feature each) and `sources/` |
+| `docs/design/` | `design-system` | Design system: `index.md` (context of use, tokens with contrast, components and where they live, patterns, decisions), `mockups/` (key screen, specimen) and `sources/` |
 | `docs/estimates/<slug>/` | `estimate` | Client request analysis and hour estimate: `analysis.md` (internal), `client.md` (to send) |
 | `docs/deliveries/<branch>.md` | `deliver` | Report of an unattended issues run |
-| `docs/issues/p<1-4>-<slug>.md` | `issue`, `review`, `explain`, `finish`, `health`, `spec-docs`, `tech-lead`, `implement`, `docs-check`, `spec-tests`, `qa`, `qa-docs`, `guidelines`, `ux`; deleted by `fix`, `finish`, `health`, `deliver`, `qa-docs` (issues whose fix is in `docs/qa/`) | Known problems not fixed yet, one file each, priority in the name |
+| `docs/issues/p<1-4>-<slug>.md` | `issue`, `review`, `explain`, `finish`, `health`, `spec-docs`, `tech-lead`, `implement`, `docs-check`, `spec-tests`, `qa`, `qa-docs`, `guidelines`, `ux`, `design-system`; deleted by `fix`, `finish`, `health`, `deliver`, `qa-docs` (issues whose fix is in `docs/qa/`) | Known problems not fixed yet, one file each, priority in the name |
 | `docs/explain/` | `explain` | HTML pages explaining a change, a module or a feature's logic, with `explain.css` |
 | `docs/health/` | `health` | Dated HTML reports, JSON snapshots, index with trends |
 | `docs/qa/index.md`, `docs/qa/journeys.md` | `qa-docs` | Environments, test accounts (variable names), roles, app-wide UI rules, journeys |
@@ -280,6 +284,7 @@ and PRs, `claude-security` for security-sensitive changes, `frontend-design` for
 | `/as:estimate` | `<request text or file> [--lang en\|pl]` \| `docs/estimates/<slug>` | Client asks for a feature quote; revision after answers |
 | `/as:roadmap` | `<direction>` \| `docs/roadmap/<slug>` `[--lang en\|pl]` | A whole application or a large module: direction and stages before the features are known |
 | `/as:feature` | `<description, files>` \| `docs/features/<slug>` \| `docs/estimates/<slug>` \| `docs/roadmap/<slug> [stage]` \| `<legacy folder>` `[--lang en\|pl]` | A feature spanning several changes, a roadmap stage, or new client material |
+| `/as:design-system` | `[files \| notes] [--lang en\|pl]` | Once per application, then on a rebrand or a new component |
 | `/as:implement` | `[slug] [--step <n>]` | Execute an approved plan, in any session |
 | `/as:deliver` | `docs/features/<slug>` \| `docs/issues [request]` `[--max-stages <n>]` | A documented feature or the saved issues, delivered unattended |
 | `/as:audit` | `docs/features/<slug> [base]` | Feature delivered, before you review and merge it |
@@ -442,6 +447,28 @@ the flow; the text is the contract, and `as:implement` builds the screen from th
 /as:feature <description, files, pasted e-mail>
 /as:feature docs/features/cancel-items         # new material or roadmap change
 /as:feature docs/old-specs                     # map a legacy folder
+```
+
+### `design-system` — how the application looks, settled once
+
+Applications get one design system, not a new look per screen. `docs/design/index.md` holds the context of use
+(who, where, in what light), the tokens (colour with contrast checked by a script, type, spacing, shape, elevation,
+motion), the components with the file each lives in, the patterns for loading, empty, error and destructive states,
+writing rules and the decisions behind them; `docs/design/mockups/specimen.html` shows every token and component.
+
+For a new application you get 2–3 versions of its key screen in different visual directions (density, typography,
+colour strategy, shape), with real content, in the same viewer as feature mockups: pick one or a mix. For an existing
+application it writes down what the code already uses (read-only subagents count tokens, raw values and components),
+asks which of the duplicates stays and offers the rest as `refactor` issues. It writes documentation only; tokens
+reach the code through `as:tech-lead`.
+
+Once it exists, the root `AGENTS.md` links it (`as:agent-docs`), feature mockups are drawn in it, `as:tech-lead`
+names its components and tokens in plan steps, `as:implement` treats a missing one as a deviation, and the UI lens of
+`as:review` reports departures from it.
+
+```text
+/as:design-system                              # new application, or write down the existing one
+/as:design-system brand-book.pdf               # with brand material
 ```
 
 ### `implement` — execute the approved plan

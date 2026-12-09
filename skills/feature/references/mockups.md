@@ -1,8 +1,8 @@
 # Mockups
 
 A mockup shows a screen of a user flow so the user can react to something they see instead of a description, and
-choose between versions of it. Used by `as:feature` (the screens of a feature's flows) and `as:roadmap` (the frame
-of a new application). Mockups are static HTML next to the page; they are never application code.
+choose between versions of it. Used by `as:feature` (the screens of a feature's flows), `as:roadmap` (the frame
+of a new application) and `as:design-system` (directions of the key screen, and the specimen). Mockups are static HTML next to the page; they are never application code.
 
 ## When
 
@@ -19,9 +19,10 @@ approval gate. A run the user cancels there → ask whether to keep or delete th
 
 | Project | Fidelity | Built from |
 |---------|----------|------------|
-| Has screens already | high — it looks like the next screen of this application | the application's own styles and the markup of its nearest existing screen |
+| Has screens already | high — it looks like the next screen of this application | the application's own styles and the markup of its nearest existing screen; with `docs/design/index.md`, its components and patterns too |
+| No screens yet, design system in `docs/design/` | high — in that system | the page's tokens, components and patterns, and `docs/design/mockups/specimen.html` |
 | No screens yet, look chosen on its roadmap | high — in the chosen look | the roadmap's mockups (`docs/roadmap/<slug>/mockups/`) and the decision that records the choice |
-| No screens and no chosen look | low — greyscale, system font, boxes and real text | nothing; layout and content only |
+| No screens, no design system and no chosen look | low — greyscale, system font, boxes and real text | nothing; layout and content only |
 
 High fidelity:
 
@@ -39,8 +40,8 @@ High fidelity:
 - Say in the summary where the mockup differs from the application (styles only approximated, an icon set missing).
 
 Low fidelity: no colours, no brand, no invented visual style. When the user wants to settle the look of a new
-application, show versions of one key screen in different visual directions; the chosen one is recorded as a
-decision and later mockups follow it.
+application, that is `as:design-system`: versions of one key screen in different visual directions, and the chosen
+one becomes the design system later mockups follow.
 
 ## Versions
 
@@ -58,7 +59,7 @@ decision and later mockups follow it.
 ## Files
 
 ```text
-docs/features/<slug>/mockups/        # docs/roadmap/<slug>/mockups/ for a roadmap
+docs/features/<slug>/mockups/        # docs/roadmap/<slug>/mockups/ for a roadmap, docs/design/mockups/ for the design system
   index.html                         # the viewer — copied, never edited
   tabs.js                            # the tabs of the viewer
   uf1-1-order-details.html           # one file per screen: uf<flow>-<step>-<screen>

@@ -65,6 +65,10 @@ Say the size in one line; the user may override it.
   change proposals in `docs/spec/changes/` (avoid conflicting or duplicate work), the issues in `docs/issues/` of
   those modules (the change may fix or collide with one), and the feature pages in `docs/features/` that link those
   modules (`git grep -l 'spec/<module page path under docs/spec>' docs/features`, e.g. `spec/backend/orders.md`) — their acceptance criteria and decisions bind the change.
+- A change with a user interface and `docs/design/index.md` present (from `as:design-system`): read it — its
+  tokens, components and patterns bind the change like a written rule. A plan step that builds or changes a screen
+  names the components and tokens it uses; a component or token the page does not have is a step of its own, and
+  the summary says to record it with `as:design-system` once it ships.
 - Fan out read-only exploration subagents (brief "Explore" in [references/briefs.md](references/briefs.md)) to find the
   entry points and the flow through them, similar features to reuse, data model and tests involved. Run them in
   parallel when the areas are independent.
@@ -174,7 +178,8 @@ An estimate with several blocks that will ship in more than one proposal is bett
    `as:estimate docs/estimates/<slug>` (for a revision) unless the user wants to plan anyway. Accepted suggestions still
    under `## Optional additions` → ask which, and plan them with the estimate (their `max` from the script's options).
 2. **Ground** from "What exists today": re-check the listed paths against the current code (exploration subagents only
-   for areas that changed since the estimate's commit or that it did not cover).
+   for areas that changed since the estimate's commit or that it did not cover). A change with a user interface reads
+   `docs/design/index.md` as in [Feature](#feature) step 1.
 3. **Clarify** only the client questions still open and the assumptions the user wants to revisit; answered ones are
    requirements now.
 4. Continue the [Feature](#feature) path from step 3 (options only when the estimate left the approach open), with

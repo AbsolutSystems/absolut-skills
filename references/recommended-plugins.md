@@ -6,7 +6,7 @@ Codex, skip any step that checks or installs them and say so in one sentence.
 
 | Plugin | Provides | Invoke | Use when |
 |--------|----------|--------|----------|
-| `frontend-design` | Skill for distinctive, production-grade UI | Triggers automatically on UI work | Building pages, components, frontend apps |
+| `frontend-design` | Skill for distinctive visual design of new UI | Triggers automatically on UI work | One-off pages outside an application's design system (landing, campaign); in an application the look is settled once with `as:design-system` and followed from `docs/design/` |
 | `code-simplifier` | Agent that simplifies recently changed code without changing behaviour | Ask Claude to run the `code-simplifier` agent | After implementing, before committing |
 | `code-review` | Multi-agent pull request review with confidence scoring | `/code-review:code-review` | A second, independent opinion on an open PR (`as:review <PR>` is the default) |
 | `commit-commands` | Git workflow commands | `/commit-commands:commit`, `/commit-commands:commit-push-pr`, `/commit-commands:clean_gone` | Committing, opening a PR, pruning gone branches |

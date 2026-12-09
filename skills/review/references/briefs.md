@@ -17,7 +17,7 @@ Package: {name and role, or "full"}
 Not reviewed in this run: {packages left out with their files, or "none"} — when a finding relies on how that code
 behaves, say so in the finding.
 Goal of the change: {goal}
-Rules: {AGENTS.md, .guidelines and spec pages that apply}
+Rules: {AGENTS.md, .guidelines, spec pages and, for UI files, docs/design/index.md that apply}
 User context: {context or "none"}
 Your lens: {lens} — covers only: {covers}. Other lenses cover the rest; do not report outside yours.
 Criteria and severity: {finish skill path}/references/review.md, section Review.

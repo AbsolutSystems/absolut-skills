@@ -22,6 +22,9 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
 - `feature` — living feature docs in `docs/features/<slug>/` (page + `sources/`); owns
   `references/feature-format.md`, `scripts/xlsx_text.py`, and the mockups of screens: `references/mockups.md` and
   `assets/mockups.html` (the viewer with one tab per version; also used by `roadmap`).
+- `design-system` — the application's design system in `docs/design/` (page, key screen and specimen mockups,
+  sources); owns `references/design-format.md`, `references/directions.md`, `references/briefs.md` (Extract) and
+  `scripts/contrast.py`.
 - `implement` — executes a proposal's approved `## Plan` step by step in any session.
 - `deliver` — unattended loop over a feature's roadmap, or over the issues in `docs/issues/`, through `tech-lead`,
   `implement`, `finish` and `fix`; owns `references/autopilot.md` (the policy that replaces their questions, the stage brief and the report format).
@@ -70,7 +73,8 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
 - User flows (`UF<n>`, `feature-format.md`) are read by `tech-lead` (From feature steps 2–3), `qa` (step 2), `qa-docs`
   and `ux` — rename the section or the ID together.
 - Mockups (`feature/references/mockups.md`): `feature` (step 3) and `roadmap` (step 4, after sizing) write them after a yes to
-  their mockups question, before their approval gate; the viewer `feature/assets/mockups.html` reads `tabs.js`
+  their mockups question, before their approval gate; `design-system` (steps 3–4) writes the key screen versions and
+  `specimen.html` the same way into `docs/design/mockups/`; the viewer `feature/assets/mockups.html` reads `tabs.js`
   (`window.MOCKUPS`) — change the two together (`tests/test_mockups.py` checks the example in `mockups.md` against
   the viewer). `tech-lead` (From feature steps 2–3) names mockup files in plan steps, in backticks, and `implement` (step 4) reads them; neither asks anything new, so `autopilot.md` has no line for them.
   `spec_lint.py` reads only `*.md`, so it checks the links to mockups, not the files in `mockups/`.
@@ -87,6 +91,11 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
   reconsider) are quoted by those skills and by `autopilot.md` — rename them together. `qa` writes its notes to the
   report's Product notes and `run.json`'s `product` (`qa-format.md`, `qa_report.py`).
 - `references/recommended-plugins.md` (repo root) is shared by `init` (installs) and `doctor` (reports).
+- The design system page (`design-system/references/design-format.md`, `docs/design/index.md`) is read by
+  `mockups.md` (Fidelity), `tech-lead` (Feature step 1), `implement` (step 4), `review` (UI lens and the reviewer
+  brief's Rules), `finish` (step 9) and `guidelines` (`frontend` topic); `agent-docs` links it from the root
+  `AGENTS.md`. `design-system` follows `feature` step 5 for sources and runs `spec_lint.py --features docs/design`
+  (it checks links; the design page has no `AC` anchors or phases, and its `sources/` is checked by hand).
 - `qa` and `qa-docs` follow `qa-docs/references/qa-format.md` and read feature pages by
   `feature/references/feature-format.md` (`AC<n>` anchors, `**Realised by:**`, `**Modules:**`); `qa` selects `branch`
   scenarios like `finish` step 1. `deliver` runs `qa` as its QA stage in the main thread (a stage subagent cannot start
@@ -134,10 +143,11 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
   `docs/roadmap/` — `roadmap` writes (and adds `**Roadmap:**` to a feature page it links), `feature` sets a stage's
   `**Feature:**` link and `in progress` with the Now line and catalogue row;
   `docs/qa/` — `qa-docs` writes `index.md` and `journeys.md`, `qa` writes `runs/` (also inside `deliver`);
-  `docs/ux/` — `ux` writes, nothing else reads it.
+  `docs/ux/` — `ux` writes, nothing else reads it; `docs/design/` — `design-system` writes, `tech-lead`,
+  `implement`, `review`, `feature`, `roadmap`, `finish` and `guidelines` only read it, `agent-docs` links it.
 - `docs/issues/` — any skill that finds a problem writes, only with the user's consent (`deliver` without asking, by
   its policy); deleted (with the fix, in the same diff) by `fix` (also inside `deliver`), `tech-lead` (Bug), `finish` (archiving a proposal with `**Issue:**`), `health` (finding
   gone) and `qa-docs` (an issue whose fix is in `docs/qa/`; `fix` and `deliver` hand those over to it). Never numbered: the priority prefix and slug avoid cross-branch collisions.
 - Files generated in user projects are in English, except spec pages (`spec-docs --lang`) and pages that follow
   their language (`lang` in the marker on the first line of `docs/spec/index.md`): change proposals, health reports,
-  issues, estimate analyses, feature and roadmap pages, `docs/explain/` pages, `docs/ux/` reports and `docs/qa/` (sources keep their own); an estimate's `client.md` follows the client's request (`estimate --lang`).
+  issues, estimate analyses, feature, roadmap and design system pages, `docs/explain/` pages, `docs/ux/` reports and `docs/qa/` (sources keep their own); an estimate's `client.md` follows the client's request (`estimate --lang`).

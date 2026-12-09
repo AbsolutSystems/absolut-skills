@@ -11,7 +11,9 @@ sys.path.insert(0, str(ROOT / "skills/estimate/scripts"))
 sys.path.insert(0, str(ROOT / "skills/feature/scripts"))
 sys.path.insert(0, str(ROOT / "skills/doctor/scripts"))
 sys.path.insert(0, str(ROOT / "skills/qa/scripts"))
+sys.path.insert(0, str(ROOT / "skills/design-system/scripts"))
 
+import contrast  # noqa: E402
 from doctor import doctor  # noqa: E402
 from estimate_totals import check, totals  # noqa: E402
 from git_signals import signals  # noqa: E402
@@ -575,3 +577,12 @@ def test_doctor_checks_tauri_build_cache_sweep(tmp_path, monkeypatch):
     assert tauri() == {("OK", "cargo-sweep and the sweep script in 1 Tauri app(s)", "")}
     (tmp_path / "desktop/src-tauri/Cargo.toml").unlink()  # not a Tauri project: nothing to check
     assert tauri() == set()
+
+
+def test_contrast_wcag_ratios_and_thresholds(capsys):
+    assert contrast.check("#000:#ffffff") == {"pair": "#000:#ffffff", "ratio": 21.0, "aa_text": True, "aa_large": True}
+    grey = contrast.check("#777777:#fff")  # WCAG: 4.48, the classic just-fails-AA grey
+    assert (grey["ratio"], grey["aa_text"], grey["aa_large"]) == (4.48, False, True)
+    assert contrast.check("#fff:#777777")["ratio"] == 4.48  # order does not matter
+    assert contrast.main(["#12345:#fff"]) == 1
+    assert capsys.readouterr().out.startswith("ERROR ")

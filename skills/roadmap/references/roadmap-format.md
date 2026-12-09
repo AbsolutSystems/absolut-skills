@@ -146,7 +146,8 @@ The customer corrects the address while the parcel can still be redirected.
   left out. `**Mockups:**` links the viewer of the roadmap's mockups — only when the user asked for them and
   `mockups/` exists, otherwise the line and a decision like D3 are left out
   ([mockups](../../feature/references/mockups.md)): the frame of the application (navigation, layout of a typical
-  screen) and, for a new application, the look chosen between versions — a decision that binds every stage.
+  screen) as a decision that binds every stage. The look itself is settled in `docs/design/` (`as:design-system`);
+  an older roadmap whose decision chose a look keeps it until a design system replaces it.
 - A capability that already exists is written as such on its stage ("exists — Orders", with a link to its spec or feature page).
 - Decisions `D<n>` are product decisions that bind every stage. Questions `Q<n>` end with *(product)* or
   *(technical — `as:tech-lead`, stage <n>)*; an answered question becomes a decision or a capability and is removed.

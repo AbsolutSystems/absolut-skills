@@ -31,6 +31,7 @@ Show this table as it is, in the user's language:
 | analyse and price a client's feature request | `as:estimate` |
 | talk through the direction of a whole application or a large module and split it into stages (one feature each) | `as:roadmap` |
 | keep a feature's why, acceptance criteria, user flow (with mockups to choose from), roadmap and sources (PDF, e-mails) in one place | `as:feature` |
+| settle how the application looks once (directions to choose from, tokens, components, patterns), so every screen follows it | `as:design-system` |
 | continue an approved plan, also in a new session | `as:implement` (also starts on its own) |
 | deliver a whole documented feature, or fix all saved problems, unattended (e.g. overnight) | `as:deliver` |
 | wrap up a feature before the PR (simplify, review, spec, tests, docs) | `as:finish` (also starts on its own) |
@@ -62,8 +63,13 @@ Show these as short chains, then point to the sections below for details:
   `as:tech-lead docs/estimates/<slug>` → the Feature flow.
 - **Product roadmap** (a whole application or a large module, before the features are known): `as:roadmap
   <direction>` (product-level discussion, no technical design; one feature → it sends you to `as:feature`) → direction,
-  agreed capabilities and stages in `docs/roadmap/<slug>/` → `as:feature docs/roadmap/<slug>` per stage → the Feature
-  roadmap flow; direction changed or a stage shipped → `as:roadmap docs/roadmap/<slug>`.
+  agreed capabilities and stages in `docs/roadmap/<slug>/` → `as:design-system` for a new application's look →
+  `as:feature docs/roadmap/<slug>` per stage → the Feature roadmap flow; direction changed or a stage shipped →
+  `as:roadmap docs/roadmap/<slug>`.
+- **Design system** (once per application, again on a rebrand or a new component): `as:design-system` → directions
+  of the key screen to choose from (new app) or the tokens and components the code already uses (existing app) →
+  `docs/design/index.md` and a specimen → `as:agent-docs` links it from `AGENTS.md` → tokens into code with
+  `as:tech-lead`; later mockups, plans, implementation and reviews follow it.
 - **Feature roadmap** (a feature that ships in several changes, or comes with client material): `as:feature
   <description, files, pasted e-mail>` (or `docs/estimates/<slug>`, or a legacy docs folder) → page and sources in
   `docs/features/<slug>/` → `as:tech-lead docs/features/<slug>` per phase → the Feature flow (`as:finish` marks the
@@ -138,7 +144,8 @@ start in a new session.
   decisions or limits. `/as:deliver docs/issues [request]` does the same for the saved issues.
 - Claude follows `AGENTS.md` and reads `.guidelines/` when the task touches their area — keep them current with
   `/as:guidelines <app> <topic>`.
-- UI work: `frontend-design` triggers on its own.
+- UI work: settle the look once with `/as:design-system` (`docs/design/`); `tech-lead`, `implement` and `review`
+  follow it. `frontend-design` (triggers on its own) is for one-off pages outside that system.
 - Changing a module's observable behaviour: update its spec with `/as:spec-docs <module path>` and tag contract tests
   with scenario IDs.
 

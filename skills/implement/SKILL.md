@@ -33,6 +33,9 @@ Arguments (`$ARGUMENTS` in Claude Code, plain text after the mention in Codex):
    - then the code, reusing what the plan names; then the remaining tests of the step;
    - a step that names a mockup (a file in `docs/features/<slug>/mockups/`): read it and, if it is still there, match its layout, content and
      states with the project's own components and styles — never copy the mockup's markup or CSS;
+   - a step that touches the user interface when `docs/design/index.md` exists: use its tokens, components and
+     patterns; a token or component the step needs that neither the page nor the plan names is a deviation (step 6),
+     not a guess; one the plan names as a step of its own is built as planned;
    - rerun the module's tests (and lint/type-check/build if documented); fix until green.
 5. **Tick** — mark the step `- [x]` in the proposal. A milestone is done when its tests pass; say so before the next.
 6. **Deviations** — when the plan is wrong or incomplete (a missing step, a different file, a scenario that cannot

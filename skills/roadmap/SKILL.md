@@ -101,10 +101,10 @@ override it.
 the frame of the application as mockups, with your recommendation: yes for a new application or a module with its own navigation, no for stages that only add to
 existing screens. On yes, follow [../feature/references/mockups.md](../feature/references/mockups.md) with the
 files in `docs/roadmap/<slug>/mockups/`: the navigation and one or two typical screens — not every screen of every
-stage, those are mocked per feature. High fidelity from the application's own styles when it has screens; for a
-new application low fidelity, or — when the user wants to settle the look now — versions of one key screen in
-different visual directions. Versions are whole pages behind the tabs of the viewer; name the one you recommend
-and iterate until the user picks. These are the only files written before step 5.
+stage, those are mocked per feature. High fidelity from the application's own styles when it has screens (or from
+`docs/design/` when it exists); for a new application low fidelity — the look is settled afterwards with
+`as:design-system`, which reads this roadmap's screens. Versions are whole pages behind the tabs of the viewer; name
+the one you recommend and iterate until the user picks. These are the only files written before step 5.
 
 ### 5. Report and gate
 
@@ -149,5 +149,6 @@ Ask for approval: all, a subset, or cancel.
 Files written (mockups too), the stages in order with their status, open questions, and what was not checked (sources not
 readable, areas not explored). Next: `as:feature docs/roadmap/<slug>` documents the next `planned` stage as a
 feature (it links the feature from the stage), then `as:tech-lead docs/features/<slug>` plans its phases; when the
-direction changes or a stage ships → `as:roadmap docs/roadmap/<slug>`. If the repository has `AGENTS.md` files and
+direction changes or a stage ships → `as:roadmap docs/roadmap/<slug>`. A new application with a user interface and no
+`docs/design/` → suggest `as:design-system` before the first feature's mockups. If the repository has `AGENTS.md` files and
 the catalogue is new, suggest `as:agent-docs` so the root `AGENTS.md` links it. Do not commit.

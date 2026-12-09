@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.26.0
+
+Applications got a new look per screen: nothing in `as` settled how an application looks, and the recommended
+`frontend-design` plugin aims at a distinctive one-off identity rather than consistency inside an application.
+
+- `design-system` (new): settles the look once in `docs/design/` — for a new application 2–3 versions of its key
+  screen in different visual directions (pick or mix, in the mockups viewer), for an existing one the tokens and
+  components its code already uses (Extract subagents), with duplicates offered as `refactor` issues. One page:
+  context of use, tokens with contrast checked by `scripts/contrast.py` (WCAG ratio, tested), components and the file
+  each lives in, state patterns, writing rules, decisions; plus `mockups/specimen.html`. Documentation only — tokens
+  reach the code through `tech-lead`.
+- `mockups.md` (Fidelity), `feature` (step 3), `roadmap` (step 4, summary; `roadmap-format.md`): mockups follow
+  `docs/design/` when it exists; a new application's look is settled with `as:design-system`, not in the roadmap.
+- `tech-lead` (Feature step 1): reads `docs/design/index.md` for UI changes; plan steps name its components and
+  tokens, a missing one is a step of its own. `implement` (step 4): a missing token or component is a deviation.
+- `review` (UI lens, reviewer Rules): departures from the design system are findings. `finish` (step 9) suggests
+  recording a new component with `as:design-system`.
+- `agent-docs` (and its root template): links `docs/design/index.md` with "read before any UI work". `guidelines`
+  (`frontend`): links it instead of describing tokens.
+- `recommended-plugins.md`, `help`: `frontend-design` is for one-off pages outside an application's design system.
+
 ## 1.25.0
 
 A feature written with `as:feature` on `main` was planned with `as:tech-lead` and implemented with `as:implement` on

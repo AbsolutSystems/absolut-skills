@@ -85,7 +85,8 @@ without the section gets it on its next update. No user interface (an API, a bac
 
 **Mockups** — once the flow is proposed, ask whether to show its screens as mockups, with your recommendation
 ([when](references/mockups.md#when)). On yes, follow [references/mockups.md](references/mockups.md): high fidelity
-from the application's own styles when it has screens already (or from the look chosen on its roadmap), low fidelity otherwise; 2–3 versions where there is
+from the application's own styles when it has screens already (or from the design system in `docs/design/`, or the
+look chosen on its roadmap), low fidelity otherwise; 2–3 versions where there is
 a real choice, each a whole page behind a tab of the viewer. Give the path of `mockups/index.html`, name the version
 you recommend, and iterate on the user's remarks until they pick. Every remark that changes behaviour changes the
 flow text too. These are the only files written before step 4.

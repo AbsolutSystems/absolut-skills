@@ -1,0 +1,6 @@
+interface:
+  display_name: "Absolut Skills Design System"
+  short_description: "Settle an application's design system once: directions to choose from, tokens, components and patterns in docs/design/"
+  default_prompt: "Use $as:design-system to settle this application's design system in docs/design/."
+policy:
+  allow_implicit_invocation: false

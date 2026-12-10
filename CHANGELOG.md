@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.27.0
+
+`finish` updated only the phase status of the feature page its proposal named, and left sentences on feature pages
+that the branch had made false (a non-goal the branch delivers, a user flow step it changed) to a separate
+`as:feature` run.
+
+- `finish` step 6, **Feature pages**: reads every page in `docs/features/`, lists each non-goal, user flow step or
+  state, criterion or open question the merged scenarios contradict, and per item updates the page (a non-goal that
+  became scope gets a decision `D<n>`) or, when the page is right, treats the code as a regression.
+- `finish` step 9: `as:feature` is suggested only for what the branch does not show (a new source, an open decision).
+- `deliver` (`autopilot.md`): user flow steps and open questions are updated; a non-goal, criterion or decision of the
+  run's feature is human-only, of another feature an open item for the report.
+
 ## 1.26.1
 
 `finish` ended with next steps in a misleading order: the PR first, then "before it" a `/claude-security` scan (which

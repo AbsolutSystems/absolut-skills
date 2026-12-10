@@ -145,7 +145,8 @@ module gets a short plan without a proposal.
 /as:feature docs/features/cancel-items         # a new e-mail or document: records it and what it changes
 ```
 
-`as:finish` marks the phase done on the feature page; "read `docs/features/<slug>/index.md`" is the briefing for any
+`as:finish` marks the phase done on the feature page and corrects what the branch made false on any feature page
+(a non-goal it delivers, a user flow step it changed), with your approval; "read `docs/features/<slug>/index.md`" is the briefing for any
 later session.
 
 Or let `/as:deliver docs/features/cancel-items` run the whole roadmap unattended (see [`deliver`](#deliver--a-whole-feature-or-all-issues-unattended)).

@@ -106,6 +106,14 @@ name or commit messages, or affected modules among the touched ones), as confirm
   merged scenarios, the Now line, `**Updated:**`, the feature status (`shipped` when no phase is left) and the
   catalogue row follow. `spec_lint.py` (it also checks `docs/features/`) must then print `OK`.
 
+**Feature pages.** If `docs/features/` exists, read every feature page, not only the one a `**Feature:**` line names,
+and list each sentence that the scenarios this branch merged, changed or removed (above, and the Intended items below)
+now contradict: a non-goal the branch delivers, a user flow step or state it changed, a criterion or open question it
+settled. Show each with its quote and the scenario that contradicts it, and ask: **update the page** — edit it per
+[feature-format.md](../feature/references/feature-format.md) (a non-goal that became scope also gets a decision `D<n>`
+naming the archived proposal; IDs are never renumbered; `**Updated:**` follows), or **the page is right** — the code
+is then a regression, handled as Unintended below. `spec_lint.py` must still print `OK`.
+
 Drift explained by a merged proposal is intended by definition. The remaining items of the Spec drift and New
 behaviour sections from step 5 first go through the
 [product check](../spec-docs/references/product-check.md) (status `new`; Written holds the feature's criteria and
@@ -150,8 +158,8 @@ Next steps, as a numbered list in this order — only the ones that apply. Whate
 whatever checks it, and the PR comes last, once the checks pass:
 
 1. Changes still to make: the open items above; `as:design-system` to record a component or token the branch added
-   that `docs/design/index.md` does not list; `as:feature docs/features/<slug>` for a decision the feature page should
-   record that step 6 did not write.
+   that `docs/design/index.md` does not list; `as:feature docs/features/<slug>` only for what a feature page needs that the branch does not show (a new
+   source, a decision the user still has to make) — contradictions with the branch were settled in step 6.
 2. If `docs/qa/` exists and the diff touches the web front end: `as:qa branch` (the app running) — it checks the working
    tree, so it needs no commit.
 3. If the diff touches authentication, authorisation, input handling, secrets or data access: commit with

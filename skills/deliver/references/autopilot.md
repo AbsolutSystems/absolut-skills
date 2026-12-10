@@ -64,6 +64,9 @@ the assumption; one that changes the scope → blocked. Do not ask between miles
   implemented → keep the proposal open and add an unticked `## Plan` step for each (the loop implements them). Drift explained by the proposal or the
   feature's acceptance criteria → intended; any other drift → unintended: fix the code. Unsure → keep the spec, save a
   `spec-gap` issue.
+- Feature pages: a user flow step or state, or an open question, that the stage's merged scenarios contradict →
+  update the page. A non-goal, criterion or decision of this feature → human-only (blocked); of another feature →
+  leave that page and add an open item for the report (`as:feature docs/features/<slug>`).
 - Product check (also where `spec-docs` runs it for a new module page): run it yourself, in a separate pass. A
   Suspect item is never written as a scenario: fix the code when the fix stays within the stage's scenarios and
   modules, else save a `bug` issue (priority as suggested). A written rule to reconsider → a `spec-gap` issue and an

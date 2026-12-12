@@ -1,7 +1,6 @@
 ---
 name: fix
-description: "Work through the known problems in docs/issues/ (saved by as:issue, as:health, as:finish, as:spec-docs, as:tech-lead): lists open issues by priority and effort, recommends what to fix next, or takes one by name or a request like \"the 10 most important bugs\". Re-checks each issue's evidence against the current code, fixes small ones test-first after approval and deletes the issue file in the same diff, and plans larger ones as a change proposal through as:tech-lead. Use only when the user explicitly invokes as:fix."
-disable-model-invocation: true
+description: "Work through the known problems in docs/issues/ (saved by as:issue, as:health, as:finish, as:spec-docs, as:tech-lead): lists open issues by priority and effort, recommends what to fix next, or takes one by name or a request like \"the 10 most important bugs\". Re-checks each issue's evidence against the current code, fixes small ones test-first after approval and deletes the issue file in the same diff, and plans larger ones as a change proposal through as:tech-lead. Use when the user asks to fix, or to pick what to fix among, the problems saved in docs/issues/ (an issue slug or file, \"the most important bugs\", \"what should we fix next\"); not for a bug with no issue file (as:tech-lead) or a problem to save for later (as:issue)."
 argument-hint: "[slug or request]"
 ---
 

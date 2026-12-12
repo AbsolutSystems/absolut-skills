@@ -35,8 +35,9 @@ Every skill lives in `skills/<name>/`:
 - `SKILL.md` — frontmatter (`name` = directory name, `description`) plus host-agnostic instructions.
 - `agents/openai.yaml` — Codex interface (display name, short description, default prompt) and invocation policy.
 
-The model may invoke five skills on its own: `tech-lead`, `implement`, `finish`, `review` and `issue` — each sits at a
-point an agent reaches by itself (planning, carrying out an approved plan, wrapping up, reviewing, parking a problem)
+The model may invoke six skills on its own: `tech-lead`, `implement`, `finish`, `review`, `issue` and `fix` — each sits at a
+point an agent reaches by itself (planning, carrying out an approved plan, wrapping up, reviewing, parking a problem,
+fixing a parked one)
 and writes only what the user approved. Keep their
 `description` narrow so they do not trigger on small edits; the rest are commands only.
 

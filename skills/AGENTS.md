@@ -119,7 +119,7 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
 ## Pitfalls
 
 - Skills with `disable-model-invocation: true` cannot be invoked by another skill; orchestrators read the other
-  `SKILL.md` as instructions instead. Model-invocable skills are `tech-lead`, `implement`, `finish`, `review` and `issue` — keep
+  `SKILL.md` as instructions instead. Model-invocable skills are `tech-lead`, `implement`, `finish`, `review`, `issue` and `fix` — keep
   their `description` narrow; `deliver` still reads their `SKILL.md` rather than invoking them.
 - `finish` step 5 uses its own diff-anchored brief (`finish/references/analysis.md`), not the full `spec-docs` and
   `agent-docs` briefs: one stance per prompt, sized for a smaller model. Steps 6–8 quote its section names

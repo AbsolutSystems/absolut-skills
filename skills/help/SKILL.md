@@ -38,7 +38,7 @@ Show this table as it is, in the user's language:
 | review my branch, or a teammate's PR (verified findings, comments on GitHub) | `as:review` / `as:review <PR>` (also starts on its own) |
 | explain a change, a module or a feature's logic to a person (HTML with diagrams, worked examples) | `as:explain` |
 | save a problem to fix later (also findings of `/code-review`) | `as:issue` (also starts on its own) |
-| fix the saved problems, most important first | `as:fix` |
+| fix the saved problems, most important first | `as:fix` (also starts on its own) |
 | check whether agent docs and spec still match the code (no writes) | `as:docs-check` |
 | quick check that this repository is set up and up to date for `as`, and the recommended plugins | `as:doctor` |
 | write an app's guidelines (testing, architecture, api…) from the conventions its code follows | `as:guidelines` |
@@ -220,4 +220,5 @@ start in a new session.
   (for example after `/code-review` or `/claude-security`) and asks which to save.
 - `/as:fix` — lists open issues by priority and effort and recommends one; `/as:fix <slug>` or
   `/as:fix 10 most important bugs`. Small ones are fixed test-first and their file is deleted in the same diff;
-  larger ones get a change proposal. Saying "fix the most important bugs" to `as:tech-lead` does the same.
+  larger ones get a change proposal. It also starts on its own when you ask to fix the saved problems ("fix the most
+  important bugs").

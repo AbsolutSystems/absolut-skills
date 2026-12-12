@@ -65,7 +65,7 @@ Point either host at a local clone instead of `AbsolutSystems/absolut-skills`, e
 | review my branch, or a teammate's PR (verified findings, comments on GitHub) | `/as:review` / `/as:review <PR>` (also starts on its own) |
 | explain a change, a module or a feature's logic to a person (HTML with diagrams, worked examples) | `/as:explain` |
 | save a problem to fix later (also findings of `/code-review`) | `/as:issue` (also starts on its own) |
-| fix the saved problems, most important first | `/as:fix` |
+| fix the saved problems, most important first | `/as:fix` (also starts on its own) |
 | check whether agent docs and spec still match the code (no writes) | `/as:docs-check` |
 | quick check that this repository is set up and up to date for `as`, and the recommended plugins | `/as:doctor` |
 | write an app's guidelines (testing, architecture, api…) from the conventions its code follows | `/as:guidelines` |
@@ -375,7 +375,8 @@ the smallest change there after your approval, the same measurement after, and a
 measurable difference (the change is reverted) or inconclusive, with the reason. A deferred problem becomes a `perf`
 issue.
 
-Asked to fix known problems ("fix the most important bugs"), it follows `as:fix` over `docs/issues/`.
+Asked to fix known problems ("fix the most important bugs"), the agent starts `as:fix` on its own; `/as:tech-lead`
+called with such a request follows `as:fix` over `docs/issues/` too.
 
 ```text
 /as:tech-lead I want customers to cancel single items of an order

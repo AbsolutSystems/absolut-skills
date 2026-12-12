@@ -3,4 +3,4 @@ interface:
   short_description: "Fix known problems from docs/issues/, most important first"
   default_prompt: "Use $as:fix to show the open issues and fix the most important one."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

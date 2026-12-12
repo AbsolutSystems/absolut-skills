@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.28.0
+
+`fix` started only as an explicit command; a request like "fix the most important bugs" reached it through
+`tech-lead`'s description.
+
+- `fix` may now be invoked by the model on its own (`policy.allow_implicit_invocation: true`), with a narrow trigger:
+  fixing, or picking what to fix among, the problems saved in `docs/issues/`. It still fixes only after approval.
+- `tech-lead`'s description no longer claims those requests and names `as:fix` instead, so the two do not compete;
+  `/as:tech-lead` with such a request still routes to `fix`.
+
 ## 1.27.1
 
 `qa-docs` asked which of its suggestions to apply (all preselected), though each came with evidence and nothing is

@@ -549,7 +549,9 @@ start it, test accounts (environment variable names, never secrets) and data, ro
 empty, error and loading states) and journeys — cross-feature paths with readable IDs (`checkout-guest`) written
 as intent ("add the cheapest product to the cart") with checkpoints a screenshot can decide. Acceptance criteria stay
 on the feature pages. On later runs it reports drift, journeys a run marked outdated, criteria too vague to check,
-journeys still on legacy `J<n>` IDs, and the last result of every criterion and journey.
+journeys still on legacy `J<n>` IDs, and the last result of every criterion and journey. It applies its own
+suggestions without asking — the uncommitted diff is the review — and asks only before adding scenario scripts,
+deleting a script or saving an issue.
 
 `qa` runs them against a local or listed test environment (never production): one executor subagent per scenario,
 in sequence, clicking through the steps and saving screenshots, console errors and failed requests at every

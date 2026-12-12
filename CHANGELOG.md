@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.27.1
+
+`qa-docs` asked which of its suggestions to apply (all preselected), though each came with evidence and nothing is
+committed.
+
+- `qa-docs` step 5: applies the draft or every suggestion without asking; the uncommitted diff is the review, and the
+  summary gives each change its reason. It still asks, in one batch, before adding a `## Scripts` section (a new
+  development dependency), deleting an orphan script or saving an issue.
+
 ## 1.27.0
 
 `finish` updated only the phase status of the feature page its proposal named, and left sentences on feature pages

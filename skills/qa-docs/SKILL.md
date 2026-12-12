@@ -1,6 +1,6 @@
 ---
 name: qa-docs
-description: "Create and maintain docs/qa/, what as:qa checks in a browser for a web application: environments and how to start them, test accounts (environment variable names, never secrets) and data, roles, app-wide UI rules (viewports, empty, error and loading states), and journeys — cross-feature user paths with readable slug IDs (checkout-guest) written as intent with observable checkpoints. Drafts it from the routes, roles and UI conventions in the code, the feature pages' acceptance criteria and AGENTS.md; on later runs reports drift (criteria and screens no journey covers, journeys naming removed screens or roles), the last result of every criterion and journey from the run reports, outdated journeys and criteria too vague to check, the open issues in docs/issues/ whose fix lies in docs/qa/, and writes only the suggestions the user accepts — deleting each issue an applied suggestion resolves. Web applications only. Use only when the user explicitly invokes as:qa-docs."
+description: "Create and maintain docs/qa/, what as:qa checks in a browser for a web application: environments and how to start them, test accounts (environment variable names, never secrets) and data, roles, app-wide UI rules (viewports, empty, error and loading states), and journeys — cross-feature user paths with readable slug IDs (checkout-guest) written as intent with observable checkpoints. Drafts it from the code's routes, roles and UI conventions, the feature pages' criteria and AGENTS.md; on later runs finds drift (criteria and screens no journey covers, journeys naming removed screens or roles), the last result of every criterion and journey from the run reports, outdated journeys and criteria too vague to check, the open issues in docs/issues/ whose fix lies in docs/qa/, and applies its suggestions without asking (deleting each issue one resolves); asks only before adding scenario scripts, deleting a script or saving an issue. Web applications only. Use only when the user explicitly invokes as:qa-docs."
 disable-model-invocation: true
 argument-hint: "[area | path]"
 ---
@@ -9,9 +9,9 @@ argument-hint: "[area | path]"
 
 Keep `docs/qa/` true to the application, so `as:qa` knows where the app runs, who logs in, which rules hold on every
 screen and which paths across features must work. Acceptance criteria stay on the feature pages; this skill never
-copies or edits them. Writes only `docs/qa/index.md` and `docs/qa/journeys.md`, after approval, the set-up of the
-scripts directory when the user wants scenario scripts, and — with consent — issues: it saves new ones and deletes
-the ones its applied suggestions resolve. Converse in the user's
+copies or edits them. Writes only `docs/qa/index.md` and `docs/qa/journeys.md`, the set-up of the scripts directory
+when the user wants scenario scripts, and issues: it deletes the ones its applied suggestions resolve and saves new
+ones with consent. It applies its own suggestions without asking and never commits: the diff is the review. Converse in the user's
 language. Format: [references/qa-format.md](references/qa-format.md). Host mechanics (subagents, asking questions,
 the browser tool): [Claude Code](../../references/claude-tools.md), [Codex](../../references/codex-tools.md).
 
@@ -77,10 +77,9 @@ next to the project's other end-to-end tests (else `e2e/qa`) and the `Run` comma
   `qa-fixture.ts` whose first line names an older version than `../qa/assets/qa-fixture.ts` → suggest the update.
   Never edit a scenario script here: `as:qa` records and repairs them.
 - **Legacy IDs** — journeys still identified by `J<n>`: propose a slug for each by the format's ID rules (one
-  suggestion per journey, so the user can take some). An applied one is migrated per the format: the slug becomes
-  the anchor and the ID, the old `J<n>` stays as a second anchor and in a `**Was:**` line, checkpoints become
-  `<slug>-<m>`; run reports and issues are not edited. Offered while any `J<n>` journey is active; a declined
-  suggestion is not a problem — `J<n>` stays valid.
+  suggestion per journey). Each is migrated per the format: the slug becomes the anchor and the ID, the old `J<n>`
+  stays as a second anchor and in a `**Was:**` line, checkpoints become `<slug>-<m>`; run reports and issues are not
+  edited. A journey the user reverts keeps `J<n>`, which stays valid.
 - **Issues** — each open issue found in step 2: re-check its evidence against `docs/qa/` and the code as
   [fix](../fix/SKILL.md) step 3 does, then propose the change to `docs/qa/` that resolves it (or, when it is already
   resolved, only closing it), naming the issue file. A suggestion of another group that resolves an issue names it
@@ -94,18 +93,19 @@ From the run reports: a table of every active criterion (`<slug>/AC<n>`) and jou
 of its script (`certified`, `stale`, `uncertified`, `missing`). Criteria and journeys never run,
 or whose last run is older than the latest change to the code they cross, are listed first.
 
-### 5. Approval and write
+### 5. Write
 
-Show the draft (new) or the suggestions grouped as in step 3 (existing), and ask which to apply (multi-select, all
-preselected). Write only those. A new journey takes a slug by the format's ID rules (a natural slug that breaks them → pick
+Apply the draft (new) or every suggestion of step 3 (existing) without asking — the user reviews the uncommitted
+diff. Ask first, in one batch, only for what is the user's decision: adding a `## Scripts` section (a new development
+dependency), deleting an orphan script, and saving an issue (an `Outdated` correction that would contradict a
+criterion, problems in the app). A declined one is left out and listed in the summary. A new journey takes a slug by the format's ID rules (a natural slug that breaks them → pick
 another); a new rule the next free `R<n>`; existing IDs never change.
 Update `**Updated:**` in `index.md`. An accepted `## Scripts` section is set up in the same step: copy
 `../qa/assets/qa-fixture.ts` to `<Directory>/qa-fixture.ts` with a shell copy (never retyped, never edited), copy
 `../qa/assets/playwright.config.ts` next to it and set only its `baseURL` default (the `local` URL), its projects
 (the viewports of R1, in that order, each with `grep` for its own `@<viewport>` tag) and `outputDir` (the path from the directory to `.qa/playwright`); an accepted
 orphan is deleted with `git rm`. Every applied suggestion that names an issue deletes that issue file with `git rm`
-(`rm` if untracked) in the same write, so the change to `docs/qa/` and the closed issue land in one diff; a declined
-one leaves the issue open. Problems in the app found on the way (a route that crashes, a role check missing)
+(`rm` if untracked) in the same write, so the change to `docs/qa/` and the closed issue land in one diff. Problems in the app found on the way (a route that crashes, a role check missing)
 → offer to save them as issues per [../issue/references/issue-format.md](../issue/references/issue-format.md),
 `**Source:**` `as:qa-docs`.
 
@@ -114,5 +114,5 @@ one leaves the issue open. Problems in the app found on the way (a route that cr
 Check that every relative link in `index.md` and `journeys.md` resolves (including `#AC<n>` anchors on feature pages)
 and that no journey ID (`**Was:**` and removed journeys included), checkpoint ID or `R<n>` is used twice, and that
 every new journey ID follows the format's ID rules. Summary: files written, journeys and rules added, changed and
-removed, the coverage gaps that remain, issues saved, closed and left for another skill. Next: `as:qa journeys` (or `as:qa docs/features/<slug>`), with
+removed (each with its reason, so the diff can be reviewed and reverted with `git restore`), suggestions declined, the coverage gaps that remain, issues saved, closed and left for another skill. Next: `as:qa journeys` (or `as:qa docs/features/<slug>`), with
 the app running.

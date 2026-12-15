@@ -45,5 +45,8 @@ Arguments (`$ARGUMENTS` in Claude Code, plain text after the mention in Codex):
    offer to save it as an issue per [../issue/references/issue-format.md](../issue/references/issue-format.md).
 7. Repeat 3–6 until no step is unticked, or the user stops. Ask before continuing past each milestone.
 8. **Summary** — steps done, tests added (with scenario IDs), plan edits, issues saved, open items (unticked steps,
-   `**Verify:**` and `**Rollout:**` from the proposal). Do not commit. Next: `as:finish` — it checks the code against the proposal and
-   merges it into the spec.
+   `**Verify:**` and `**Rollout:**` from the proposal). Do not commit. When every step is ticked, end with the next
+   steps in this order: `as:finish` first — it simplifies and reviews the code, checks it against the proposal and
+   merges it into the spec, so manual checks and commits come after it; then the manual checks from `**Verify:**`;
+   then the commit. Uncommitted changes outside the proposal are not a step before `as:finish`: name their files so
+   its scope can leave them out.

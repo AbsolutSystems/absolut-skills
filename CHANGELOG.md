@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.28.1
+
+`implement`'s closing summary could put other work (committing unrelated changes) before `as:finish`.
+
+- When every plan step is ticked, the summary lists the next steps in a fixed order: `as:finish` first, then the
+  manual checks from `**Verify:**`, then the commit. Uncommitted changes outside the proposal are named so `finish`'s
+  scope can leave them out, not made a step before it.
+
 ## 1.28.0
 
 `fix` started only as an explicit command; a request like "fix the most important bugs" reached it through

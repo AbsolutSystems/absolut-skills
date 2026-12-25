@@ -66,8 +66,10 @@ Meta line:
   `bug` or `spec-gap`).
 - `**Priority:**` — as in the file name. `**Effort:**` — `S` (one module, a few files, no contract change), `M`, `L`.
 - `**Module:**` — link to the module's spec page, else the module directory in backticks.
-- `**Found:**` — date. `**Source:**` — who found it: `as:review`, `as:explain`, `as:health`, `as:spec-docs`, `as:tech-lead`, `as:deliver`, `as:qa`, `as:qa-docs`, `as:ux`, `as:design-system`,
+- `**Found:**` — date. `**Source:**` — who found it: `as:review`, `as:explain`, `as:health`, `as:spec-docs`, `as:tech-lead`, `as:deliver`, `as:goal`, `as:qa`, `as:qa-docs`, `as:ux`, `as:design-system`,
   `/code-review`, `/claude-security`, `user`, …
+- `**Rejected:**`, `**Upheld:**` — only in an `as:orca-leader` run, each on its own line under the meta line: why the
+  builder says the issue does not hold, and why the reviewer says it does. The user settles it.
 - `**Key:**` — only for `as:health` findings: the finding's `key` from the snapshot, so the next run recognises it.
 
 Language: like change proposals, the spec language (`lang` in the marker on the first line of `docs/spec/index.md`),

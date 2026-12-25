@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.29.0
+
+Running several `as:deliver` runs at once, and a check of each on a second model, meant switching terminals by hand.
+Nothing owned the goal either: every skill checked its own task, nobody whether the tasks together got there.
+
+- New skill `goal` (command only): agrees the goal and how success is recognised, plans the way with `roadmap` and
+  `feature` and an independent plan check, hands waves of features to `orca-leader` (or `deliver`), and checks each
+  wave and the merged result against the goal. State stays in the roadmap or feature page. Not yet run on a project.
+- New skill `orca-leader` (command only): from inside the Orca app it starts one builder per target (`as:deliver` in
+  its own worktree), then a reviewer on another model (`as:audit` for a feature, `as:review` for issues), returns the
+  findings to the builder for one round, brings human-only questions and disputes to the user, and ends with a table
+  of branches and their merge conflicts. It reads no code, and never pushes or merges.
+- Builders running in parallel skip QA and get it one at a time: worktrees share the local address and database.
+- A finding the builder rejects stays as an issue with a `**Rejected:**` line; the reviewer deletes it or adds
+  `**Upheld:**`, and the user settles what is left (`issue-format.md`).
+- `spec_lint.py --between <branch> <branch>` finds a scenario ID added on both branches; `--against` sees only open
+  proposals, which `finish` has already archived.
+- Checked against Orca's own orchestration guide and CLI; not yet run in the app.
+
 ## 1.28.1
 
 `implement`'s closing summary could put other work (committing unrelated changes) before `as:finish`.

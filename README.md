@@ -56,11 +56,13 @@ Point either host at a local clone instead of `AbsolutSystems/absolut-skills`, e
 | start with a repository (agent docs, spec, plugins) | `/as:init` |
 | design a feature, investigate a bug, choose between options | `/as:tech-lead` (also starts on its own) |
 | analyse and price a client's feature request | `/as:estimate` |
+| reach a goal: agree it, plan the way, have it built and checked against the goal | `/as:goal` |
 | talk through the direction of a whole application or a large module and split it into stages (one feature each) | `/as:roadmap` |
 | keep a feature's why, acceptance criteria, user flow (with mockups to choose from), roadmap and sources (PDF, e-mails) in one place | `/as:feature` |
 | settle how the application looks once (directions to choose from, tokens, components, patterns), so every screen follows it | `/as:design-system` |
 | continue an approved plan, also in a new session | `/as:implement` (also starts on its own) |
 | deliver a whole documented feature, or fix all saved problems, unattended (e.g. overnight) | `/as:deliver` |
+| deliver several features or groups of issues at once, each checked by a second model (inside the Orca app) | `/as:orca-leader` |
 | wrap up a feature before the PR (simplify, review, spec, tests, docs) | `/as:finish` (also starts on its own) |
 | review my branch, or a teammate's PR (verified findings, comments on GitHub) | `/as:review` / `/as:review <PR>` (also starts on its own) |
 | explain a change, a module or a feature's logic to a person (HTML with diagrams, worked examples) | `/as:explain` |
@@ -283,11 +285,13 @@ design system (`as:design-system` settles the application's own), `playwright` f
 | `/as:init` | `[path] [--spec <path>… \| all] [--no-spec] [--lang en\|pl]` | Once per repository |
 | `/as:tech-lead` | `<feature, bug or question>` \| `docs/estimates/<slug>` \| `docs/features/<slug>` | Before any non-trivial change |
 | `/as:estimate` | `<request text or file> [--lang en\|pl]` \| `docs/estimates/<slug>` | Client asks for a feature quote; revision after answers |
+| `/as:goal` | `<goal>` \| `docs/roadmap/<slug>` \| `docs/features/<slug>` | A goal to reach, not yet a list of features; again after each merged wave |
 | `/as:roadmap` | `<direction>` \| `docs/roadmap/<slug>` `[--lang en\|pl]` | A whole application or a large module: direction and stages before the features are known |
 | `/as:feature` | `<description, files>` \| `docs/features/<slug>` \| `docs/estimates/<slug>` \| `docs/roadmap/<slug> [stage]` \| `<legacy folder>` `[--lang en\|pl]` | A feature spanning several changes, a roadmap stage, or new client material |
 | `/as:design-system` | `[files \| notes] [--lang en\|pl]` | Once per application, then on a rebrand or a new component |
 | `/as:implement` | `[slug] [--step <n>]` | Execute an approved plan, in any session |
 | `/as:deliver` | `docs/features/<slug>` \| `docs/issues [request]` `[--max-stages <n>]` | A documented feature or the saved issues, delivered unattended |
+| `/as:orca-leader` | `<docs/features/<slug> \| docs/issues [request]>…` | Several deliveries at once in Orca worktrees |
 | `/as:audit` | `docs/features/<slug> [base]` | Feature delivered, before you review and merge it |
 | `/as:finish` | `[base] [--no-simplify] [--no-review] [--no-tests] [--no-docs]` | Feature done, before the PR |
 | `/as:review` | `[<PR number or URL> \| <base>] [context]` | Review your branch, or a teammate's PR |
@@ -520,6 +524,36 @@ report is `docs/deliveries/<branch>.md`, skipped issues with their questions fir
 /as:deliver docs/features/cancel-items --max-stages 40
 /as:deliver docs/issues
 /as:deliver docs/issues all p1 and p2
+```
+
+### `goal` — from what you want to the proof that you got it
+
+You talk about the outcome, not the tasks: what should change, for whom, how you will recognise it. `goal` then works
+out the way with `roadmap` and `feature`, has an independent subagent look for what the plan would still miss, and
+hands the first wave of features to `orca-leader` (for a single feature it asks whether plain `deliver` is enough;
+outside Orca it gives you the `deliver` commands). After each wave
+it reads the acceptance cards and says whether the next stages are still the right ones; you review and merge. At the
+end a subagent that built nothing checks the goal itself, across the features. Gaps become issues or new stages.
+Nothing is pushed or merged for you, and the state is the roadmap or feature page, so any session can continue.
+
+```text
+/as:goal customers should change their orders without writing to support
+/as:goal docs/roadmap/customer-self-service   # later: continue from where it stands
+```
+
+### `orca-leader` — several deliveries at once, in Orca
+
+Run it in a session inside the [Orca](https://orca.dev) app (orchestration enabled in Settings → Experimental). You
+approve one plan; then each target gets a builder in its own worktree running `deliver`, and a reviewer on another
+model that checks the result (`audit` for a feature, `review` for issues). Findings go back to the builder once; what
+is still open after the second check, and every decision only you may take, comes to you in the leader's conversation.
+Targets that touch the same module run one after another, at most 3 builders at once. With `docs/qa/`, the browser
+check runs for one builder at a time, because worktrees share the local address. The leader reads no code and never
+pushes or merges; it ends with a table of branches, their cards and the conflicts between them. For one target
+without a second model, `deliver` alone is cheaper.
+
+```text
+/as:orca-leader docs/features/cancel-items docs/issues all p1
 ```
 
 ### `audit` — the acceptance card, by someone who did not build it

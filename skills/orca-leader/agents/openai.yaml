@@ -1,0 +1,6 @@
+interface:
+  display_name: "Absolut Skills Orca Leader"
+  short_description: "Coordinate several as:deliver runs as Orca workers in separate worktrees, each checked by a second model"
+  default_prompt: "Use $as:orca-leader docs/features/<slug> docs/issues to deliver both in parallel Orca worktrees."
+policy:
+  allow_implicit_invocation: false

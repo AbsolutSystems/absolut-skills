@@ -2,9 +2,11 @@
 """Check a Markdown spec written by as:spec-docs (stdlib only); suitable for CI.
 
 Usage: spec_lint.py [--spec docs/spec] [--features docs/features] [--against REF]
+       spec_lint.py [--spec docs/spec] --between REF REF
 Checks: no legacy *.html pages; raw HTML only in the marker and anchors; anchor IDs well-formed and unique outside
 changes/; one ID prefix per module page; relative links and #anchors resolve; IDs added by open proposals are not
 used by the spec or by another open proposal, nor on REF (e.g. origin/HEAD) when --against is given.
+--between checks only two branches before they merge: no ID added to the module pages on both since their merge base.
 Feature pages (when the features directory exists): raw HTML, links and anchors as above; anchors are AC<n>; a
 phase heading ending in "🔄 in progress" links an open proposal in spec/changes/, one ending in "✅ done" links
 spec/changes/archive/; every file in <feature>/sources/ (except dotfiles) is linked from the feature's index.md.
@@ -73,6 +75,14 @@ def ids_on_ref(ref: str, spec: Path) -> set[str]:
     if out.returncode > 1:
         raise RuntimeError(out.stderr.strip())
     return set(ANCHOR_RE.findall(out.stdout))
+
+
+def ids_added_on_both(a: str, b: str, spec: Path) -> list[str]:
+    """IDs that both branches added to the module pages since their merge base."""
+    out = subprocess.run(["git", "merge-base", a, b], capture_output=True, text=True)
+    if out.returncode:
+        raise RuntimeError(out.stderr.strip() or f"no merge base of {a} and {b}")
+    return sorted((ids_on_ref(a, spec) & ids_on_ref(b, spec)) - ids_on_ref(out.stdout.strip(), spec))
 
 
 def lint(spec: Path, against: str | None = None) -> list[str]:
@@ -194,7 +204,20 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--features", default="docs/features", type=Path,
                         help="feature pages from as:feature; checked when the directory exists")
     parser.add_argument("--against", help="git ref whose spec pages must not already use IDs added by open proposals")
+    parser.add_argument("--between", nargs=2, metavar="REF",
+                        help="only check that two branches did not add the same ID since their merge base")
     args = parser.parse_args(argv)
+    if args.between:
+        a, b = args.between
+        try:
+            errors = [f"ID {i!r} added on both {a} and {b}" for i in ids_added_on_both(a, b, args.spec)]
+        except RuntimeError as exc:
+            print(f"git failed: {exc}", file=sys.stderr)
+            return 1
+        for error in errors:
+            print(f"ERROR {error}")
+        print(f"{len(errors)} error(s)" if errors else "OK")
+        return 1 if errors else 0
     if not args.spec.is_dir() and not args.features.is_dir():
         print(f"neither {args.spec} nor {args.features} is a directory", file=sys.stderr)
         return 1

@@ -29,11 +29,13 @@ Show this table as it is, in the user's language:
 | start with a repository (agent docs, spec, plugins) | `as:init` |
 | design a feature, investigate a bug or slow code, choose between options | `as:tech-lead` (also starts on its own) |
 | analyse and price a client's feature request | `as:estimate` |
+| reach a goal: agree it, plan the way, have it built and checked against the goal | `as:goal` |
 | talk through the direction of a whole application or a large module and split it into stages (one feature each) | `as:roadmap` |
 | keep a feature's why, acceptance criteria, user flow (with mockups to choose from), roadmap and sources (PDF, e-mails) in one place | `as:feature` |
 | settle how the application looks once (directions to choose from, tokens, components, patterns), so every screen follows it | `as:design-system` |
 | continue an approved plan, also in a new session | `as:implement` (also starts on its own) |
 | deliver a whole documented feature, or fix all saved problems, unattended (e.g. overnight) | `as:deliver` |
+| deliver several features or groups of issues at once, each checked by a second model (inside the Orca app) | `as:orca-leader` |
 | wrap up a feature before the PR (simplify, review, spec, tests, docs) | `as:finish` (also starts on its own) |
 | review my branch, or a teammate's PR (verified findings, comments on GitHub) | `as:review` / `as:review <PR>` (also starts on its own) |
 | explain a change, a module or a feature's logic to a person (HTML with diagrams, worked examples) | `as:explain` |
@@ -61,6 +63,9 @@ Show these as short chains, then point to the sections below for details:
 - **Client request**: `as:estimate <request>` (analysis, PRD and hour estimate in `docs/estimates/<slug>/`;
   send `client.md`) → `as:estimate docs/estimates/<slug>` with the client's answers → after acceptance
   `as:tech-lead docs/estimates/<slug>` → the Feature flow.
+- **Goal** (you know what should change, not yet which features): `as:goal <goal>` → agree the outcome and how success
+  is recognised → roadmap or feature pages → a wave delivered by `as:orca-leader` (or `as:deliver`) → read the cards,
+  merge → `as:goal docs/roadmap/<slug>` for the next wave, and at the end the check of the goal itself.
 - **Product roadmap** (a whole application or a large module, before the features are known): `as:roadmap
   <direction>` (product-level discussion, no technical design; one feature → it sends you to `as:feature`) → direction,
   agreed capabilities and stages in `docs/roadmap/<slug>/` → `as:design-system` for a new application's look →
@@ -81,6 +86,8 @@ Show these as short chains, then point to the sections below for details:
   `docs/features/<slug>/acceptance.md` first (verdict, `owner` assumptions, unrequested changes) → optionally
   `as:audit docs/features/<slug>` on the other host for a second model → review the commits →
   `/commit-commands:commit-push-pr`.
+- **Several deliveries at once** (inside the Orca app): `as:orca-leader <targets>` → approve the plan, answer the
+  questions it brings → per branch read the card or report, then the PR → `as:worktree-close <branch>`.
 - **Bug**: `as:tech-lead <symptom>` (root cause, failing test, fix after approval; or saved to `docs/issues/` if you
   defer it) → `as:finish` → commit.
 - **Performance**: `as:tech-lead <what is slow>` (claim, baseline of 5+ runs, the limiter from a profile, plan after

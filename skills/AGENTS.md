@@ -17,6 +17,8 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
   `references/safety-fact.md` (also used by `fix`) and `references/perf.md`.
 - `estimate` — client feature request analysis and hour estimate; writes `docs/estimates/<slug>/`; owns
   `scripts/estimate_totals.py`.
+- `goal` — owns a goal across `roadmap`, `feature`, `orca-leader` / `deliver` and the final check; owns
+  `references/briefs.md` (plan check, goal check). Has no state file: the roadmap or feature page is the state.
 - `roadmap` — product-level direction of an application or a large module in `docs/roadmap/<slug>/`, in stages (one
   feature each); owns `references/roadmap-format.md`.
 - `feature` — living feature docs in `docs/features/<slug>/` (page + `sources/`); owns
@@ -28,6 +30,8 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
 - `implement` — executes a proposal's approved `## Plan` step by step in any session.
 - `deliver` — unattended loop over a feature's roadmap, or over the issues in `docs/issues/`, through `tech-lead`,
   `implement`, `finish` and `fix`; owns `references/autopilot.md` (the policy that replaces their questions, the stage brief and the report format).
+- `orca-leader` — coordinates several `deliver` runs as Orca workers; owns `references/briefs.md` (builder, reviewer,
+  follow-ups). Orca commands come from Orca's own guide at run time, not from this repository.
 - `finish` — wraps up a branch; merges and archives change proposals; owns `references/review.md` and
   `references/analysis.md`.
 - `review` — reviewers and verifier for a branch or a PR; owns `references/briefs.md`; criteria in
@@ -111,6 +115,12 @@ Each directory is one skill of the `as` plugin: `SKILL.md` (frontmatter + host-a
   row), the QA run report and checkpoint IDs of `qa-format.md`, and the feature page; `deliver` runs it as its Audit
   stage in the main thread and reads the card's verdict words (`audit/references/card-format.md`) for its done
   criteria — rename them together. `spec_lint.py` checks the card as a feature page.
+- `goal` follows `roadmap` (step 3 by number, update mode), `feature`, `tech-lead` (Question) and `orca-leader` (preflight, Unfinished
+  run), and reads acceptance cards and delivery reports — a renumbered step or renamed section there means updating it.
+- `orca-leader` briefs rely on `deliver`: its start-up questions, resume from the report, QA skipped at start-up, run
+  issues (`p1`–`p3` added on the branch) and the report's Skipped issues; on `audit` and `review` branch mode; and on `autopilot.md` (human-only
+  decisions, review policy); on the `**Rejected:**` and `**Upheld:**` lines of `issue-format.md`; and on
+  `spec_lint.py --between` — change them together.
 - `fix` follows `tech-lead`'s `#bug`, `#feature` and `#performance` paths and `tech-lead` routes known-issue requests to `fix/SKILL.md`;
   `docs-check` follows `agent-docs` and `spec-docs` steps 1–4 by number — renumbering them means updating it.
   `doctor` reads the marker of `init/references/working-principles.md` and the first line of `health.css` and

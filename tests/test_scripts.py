@@ -19,7 +19,7 @@ from estimate_totals import check, totals  # noqa: E402
 from git_signals import signals  # noqa: E402
 from qa_report import counts, data_uri, render, status, validate  # noqa: E402
 import qa_scripts  # noqa: E402
-from spec_lint import lint, lint_features  # noqa: E402
+from spec_lint import ids_added_on_both, lint, lint_features  # noqa: E402
 from xlsx_text import markdown, sheets  # noqa: E402
 
 
@@ -113,6 +113,23 @@ def test_spec_lint_against_ref_finds_id_taken_on_other_branch(tmp_path):
     finally:
         os.chdir(cwd)
     assert errors == ["docs/spec/changes/cancel.md: added ID 'ORD-002' already used on other"]
+
+
+def test_spec_lint_between_finds_id_added_on_two_branches_after_archiving(tmp_path, monkeypatch):
+    page = tmp_path / "docs/spec/orders.md"
+    write(page, MODULE)
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "base")
+    for branch, start, number in [("a", "main", "777"), ("b", "main", "777"), ("c", "main", "778"), ("on-a", "a", "779")]:
+        git(tmp_path, "checkout", "-qb", branch, start)
+        write(page, page.read_text() + f'\n#### <a id="ORD-{number}"></a>ORD-{number} — Added\n')
+        git(tmp_path, "commit", "-qam", branch)
+    monkeypatch.chdir(tmp_path)
+    spec_dir = Path("docs/spec")
+    assert ids_added_on_both("a", "b", spec_dir) == ["ORD-777"]
+    assert ids_added_on_both("a", "c", spec_dir) == []
+    assert ids_added_on_both("a", "on-a", spec_dir) == []  # built on a: the same scenario, not a collision
 
 
 FEATURE = """<!-- as:feature lang=en -->

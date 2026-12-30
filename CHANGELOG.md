@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.29.3
+
+The exact-test rule of 1.29.2 showed only Gradle, and `agent-docs` left an existing slow command alone because it works.
+
+- `implement` and the `agent-docs` template also show the Maven command: `-pl <module> -Dtest=<Class>`, with the flags
+  needed when other modules are built too.
+- `agent-docs` proposes a replacement for a documented single-test command that starts its Gradle pattern with `*` or
+  names no module in a multi-module build.
+
 ## 1.29.2
 
 Tests were sometimes selected with a leading wildcard (`--tests '*CostTeam*'`). Gradle then cannot rule out any class

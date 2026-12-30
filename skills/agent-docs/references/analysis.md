@@ -40,7 +40,8 @@ Read code to find candidates and questions, not to describe it. Each candidate n
 - **Pitfalls** — invariants, ordering or transaction traps, generated or legacy areas not to edit, tests that skip
   silently, required env or services.
 - **Commands** — how to build, test, run a single test, run locally and lint; flag the ones missing or non-obvious
-  (profiles, env, wrappers).
+  (profiles, env, wrappers), and a documented single-test command that is needlessly slow: a Gradle `--tests` pattern
+  starting with `*`, or no module named in a multi-module Gradle or Maven build.
 - **Guideline topics** — testing strategy, endpoint, migration or component conventions the code leaves unclear: not
   asked here; recommend `as:guidelines <app> <topic>` (testing first when the app has no testing guideline).
 - **Existing docs** — lines that only repeat what the code shows (stack, directory contents, public API, dependencies):
@@ -67,7 +68,8 @@ non-obvious commands, and topics that need a guideline (testing first).
 
 Return exactly these sections:
 1. Map — (repo-root only) apps and top-level directories, one line each.
-2. Commands — build/test/single test/run/lint commands that exist, with where they are defined; note missing ones.
+2. Commands — build/test/single test/run/lint commands that exist, with where they are defined; note missing ones, and
+   a documented single-test command with a leading `*` (Gradle) or no module (multi-module build), with the exact one.
 3. Candidates — non-inferable facts (rules, target vs legacy, internal libraries, pitfalls), each with an evidence path.
 4. Prune — lines in the existing docs that only repeat what the code shows, quoted.
 5. Drift — for each claim in the existing docs that is false or outdated: the claim, why it is wrong, evidence.

@@ -44,7 +44,8 @@ API, dependencies, framework conventions. Write the rule behind them only when t
 
 - `<build>` / `<test>` / `<single test>` / `<run locally>` / `<lint>` — exact invocations, with required env or profiles.
   `<single test>` names the module and the class, never a pattern starting with `*` (Gradle:
-  `./gradlew :<module>:test --tests <package>.<Class>`; `*Class` makes it examine every test class).
+  `./gradlew :<module>:test --tests <package>.<Class>`; `*Class` makes it examine every test class; Maven:
+  `./mvnw test -pl <module> -Dtest=<Class>`; without `-pl` it goes through every module).
 
 ## Rules
 

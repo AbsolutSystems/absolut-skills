@@ -101,7 +101,7 @@ Present one table, one row per file to be touched:
 | Status | Meaning |
 |--------|---------|
 | `NEW` | File does not exist and should |
-| `UPDATE` | File exists; list each drift item (false claim + evidence) and each missing fact |
+| `UPDATE` | File exists; list each drift item (false claim + evidence), each missing fact and each needlessly slow single-test command with its replacement |
 | `PRUNE` | File exists; list the lines that fail the line test (they repeat what the code shows) |
 | `OK` | File matches the code and every line passes the line test |
 | `STALE` | Module file with no pitfalls or rules left, or a file describing removed things |

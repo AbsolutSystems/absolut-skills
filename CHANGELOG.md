@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.29.2
+
+Tests were sometimes selected with a leading wildcard (`--tests '*CostTeam*'`). Gradle then cannot rule out any class
+by name, so it examines every test class of the module (of every module, when none is named).
+
+- `implement` runs selected tests by module and exact class name, several classes in one run.
+- `agent-docs` writes the single-test command in `AGENTS.md` the same way, so work outside the skills follows it too.
+
 ## 1.29.1
 
 `implement` asked for permission to continue after every milestone, though the plan was already approved.

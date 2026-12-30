@@ -36,6 +36,9 @@ Arguments (`$ARGUMENTS` in Claude Code, plain text after the mention in Codex):
    - a step that touches the user interface when `docs/design/index.md` exists: use its tokens, components and
      patterns; a token or component the step needs that neither the page nor the plan names is a deviation (step 6),
      not a guess; one the plan names as a step of its own is built as planned;
+   - to run selected tests, name the module and the exact classes, several in one run if needed (Gradle:
+     `./gradlew :<module>:test --tests <package>.<Class>`); no pattern starting with `*`: Gradle then cannot skip any
+     class up front and examines all of them;
    - rerun the module's tests (and lint/type-check/build if documented); fix until green.
 5. **Tick** — mark the step `- [x]` in the proposal. A milestone is done when its tests pass; say so in one line and go on.
 6. **Deviations** — when the plan is wrong or incomplete (a missing step, a different file, a scenario that cannot

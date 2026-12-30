@@ -53,7 +53,7 @@ Do not assume these; return **blocked** with the question, the options and your 
 
 **implement** (Implement stage): one milestone per stage (the whole plan without milestones). Baseline red → return
 failed. A deviation that stays within the phase's scenarios and modules → edit `## Plan` (or the scenario) and record
-the assumption; one that changes the scope → blocked. Do not ask between milestones — the stage ends at the milestone.
+the assumption; one that changes the scope → blocked. The stage ends at the milestone; do not go on to the next.
 
 **finish** (Finish stage):
 

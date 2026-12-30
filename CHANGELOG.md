@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.29.1
+
+`implement` asked for permission to continue after every milestone, though the plan was already approved.
+
+- `implement` works through the whole plan without asking between milestones; it reports each finished one in a line.
+  It still stops for a deviation from the plan, a failing baseline, or checks it cannot get green. To pause earlier,
+  say so when starting it ("only milestone 1").
+
 ## 1.29.0
 
 Running several `as:deliver` runs at once, and a check of each on a second model, meant switching terminals by hand.
